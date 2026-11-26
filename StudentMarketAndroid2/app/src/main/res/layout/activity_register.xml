@@ -1,0 +1,29 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="#F6F7FC">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="52dp" android:gravity="center_vertical">
+            <TextView android:id="@+id/tvRegisterBack" android:layout_width="48dp" android:layout_height="wrap_content" android:text="←" android:textSize="26sp" android:textColor="#172033"/>
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Đăng Ký" android:textSize="20sp" android:textStyle="bold" android:textColor="#172033"/>
+            <TextView android:layout_width="40dp" android:layout_height="40dp" android:gravity="center" android:text="👤" android:textSize="22sp"/>
+        </LinearLayout>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:padding="8dp" android:background="@drawable/bg_sm_chip" android:text="♧ Cộng đồng sinh viên" android:textColor="#0645A8" android:textStyle="bold"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Đăng ký tài khoản" android:textSize="24sp" android:textStyle="bold" android:textColor="#172033"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tạo tài khoản để bắt đầu trao đổi sách giáo trình và đồ dùng sinh viên" android:textColor="#687386"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="Họ và tên *" android:textStyle="bold" android:textColor="#172033"/>
+        <EditText android:id="@+id/edtRegisterName" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="6dp" android:paddingHorizontal="16dp" android:background="@drawable/bg_sm_input" android:hint="Nguyễn Văn A"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Email * Ưu tiên đuôi .edu.vn" android:textStyle="bold" android:textColor="#172033"/>
+        <EditText android:id="@+id/edtRegisterEmail" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="6dp" android:paddingHorizontal="16dp" android:background="@drawable/bg_sm_input" android:hint="sinhvien@university.edu.vn" android:inputType="textEmailAddress"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Số điện thoại *" android:textStyle="bold" android:textColor="#172033"/>
+        <EditText android:id="@+id/edtRegisterPhone" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="6dp" android:paddingHorizontal="16dp" android:background="@drawable/bg_sm_input" android:hint="0912 345 678" android:inputType="phone"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Mật khẩu *" android:textStyle="bold" android:textColor="#172033"/>
+        <EditText android:id="@+id/edtRegisterPassword" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="6dp" android:paddingHorizontal="16dp" android:background="@drawable/bg_sm_input" android:hint="Tối thiểu 8 ký tự" android:inputType="textPassword"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Xác nhận mật khẩu *" android:textStyle="bold" android:textColor="#172033"/>
+        <EditText android:id="@+id/edtRegisterConfirmPassword" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="6dp" android:paddingHorizontal="16dp" android:background="@drawable/bg_sm_input" android:hint="Nhập lại mật khẩu" android:inputType="textPassword"/>
+        <CheckBox android:id="@+id/cbRegisterTerms" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Tôi đồng ý với điều khoản sử dụng và chính sách bảo mật" android:textColor="#172033"/>
+        <Button android:id="@+id/btnRegister" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="12dp" android:background="@drawable/bg_sm_primary" android:text="Đăng ký →" android:textColor="#FFFFFF" android:textStyle="bold"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:padding="14dp" android:background="@drawable/bg_sm_chip" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="♧ Tài khoản sinh viên\nMiễn phí giao dịch nội trường" android:textColor="#28445F"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="100% Free" android:textColor="#16834D" android:textStyle="bold"/>
+        </LinearLayout>
+        <TextView android:id="@+id/tvGoLogin" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:padding="18dp" android:text="Đã có tài khoản? Đăng nhập" android:textColor="#0645A8" android:textStyle="bold"/>
+    </LinearLayout>
+</ScrollView>

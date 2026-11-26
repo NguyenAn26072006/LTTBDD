@@ -1,0 +1,29 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/admin_bg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView android:id="@+id/btnBackUserDetail" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:text="‹ Chi tiết người dùng" android:textColor="@color/admin_text" android:textSize="21sp" android:textStyle="bold"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center" android:padding="22dp" android:layout_marginTop="12dp" android:background="@drawable/admin_card">
+            <ImageView android:id="@+id/ivDetailUserAvatar" android:layout_width="82dp" android:layout_height="82dp" android:src="@drawable/admin_avatar" android:contentDescription="Ảnh đại diện"/>
+            <TextView android:id="@+id/tvDetailUserName" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:layout_marginTop="12dp" android:text="Nguyễn Minh Anh" android:textColor="@color/admin_text" android:textSize="21sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/tvDetailUserEmail" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="minhanh.nguyen@gmail.com" android:textColor="@color/admin_muted"/>
+            <TextView android:id="@+id/tvDetailUserStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:padding="8dp" android:text="● Tài khoản hoạt động" android:textColor="@color/admin_green" android:background="@drawable/admin_chip"/>
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:text="Thông tin cá nhân" android:textColor="@color/admin_text" android:textSize="18sp" android:textStyle="bold"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:layout_marginTop="10dp" android:background="@drawable/admin_card">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Số điện thoại" android:textColor="@color/admin_muted"/>
+            <TextView android:id="@+id/tvDetailPhone" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="09xx xxx 123" android:textColor="@color/admin_text" android:textStyle="bold"/>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="12dp" android:background="#E8ECF3"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ngày tham gia" android:textColor="@color/admin_muted"/>
+            <TextView android:id="@+id/tvDetailJoined" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="05/10/2026" android:textColor="@color/admin_text" android:textStyle="bold"/>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="12dp" android:background="#E8ECF3"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Vai trò" android:textColor="@color/admin_muted"/>
+            <TextView android:id="@+id/tvDetailRole" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Người mua và người bán" android:textColor="@color/admin_text" android:textStyle="bold"/>
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:text="Hoạt động trên hệ thống" android:textColor="@color/admin_text" android:textSize="18sp" android:textStyle="bold"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="10dp">
+            <include layout="@layout/item_user_metric" android:layout_width="0dp" android:layout_height="92dp" android:layout_weight="1"/>
+            <include layout="@layout/item_user_metric_orders" android:layout_width="0dp" android:layout_height="92dp" android:layout_weight="1"/>
+        </LinearLayout>
+        <Button android:id="@+id/btnEditUserDetail" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="22dp" android:text="Chỉnh sửa người dùng" android:textColor="#FFFFFF" android:backgroundTint="@color/admin_blue"/>
+        <Button android:id="@+id/btnLockUserDetail" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="8dp" android:text="Khóa tài khoản" android:textColor="@color/admin_red" android:backgroundTint="#FFF0EF"/>
+    </LinearLayout>
+</ScrollView>

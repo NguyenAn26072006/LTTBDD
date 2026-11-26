@@ -1,0 +1,17 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="18dp" android:background="@color/admin_bg">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="STUDENT MARKET / QUẢN TRỊ" android:textColor="@color/admin_blue" android:textStyle="bold"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="Quản lý sản phẩm" android:textColor="@color/admin_text" android:textSize="25sp" android:textStyle="bold"/>
+    <TextView android:id="@+id/tvAdminProductSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="2.456 sản phẩm · 18 chờ duyệt" android:textColor="@color/admin_muted"/>
+    <EditText android:id="@+id/edtSearchAdminProduct" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="16dp" android:padding="13dp" android:hint="Tìm tên sản phẩm hoặc người bán" android:background="@drawable/admin_input"/>
+    <RadioGroup android:id="@+id/rgAdminProductFilter" android:layout_width="match_parent" android:layout_height="48dp" android:orientation="horizontal" android:layout_marginTop="10dp">
+        <RadioButton android:id="@+id/rbProductAll" style="@style/AdminTab" android:text="Tất cả" android:checked="true"/>
+        <RadioButton android:id="@+id/rbProductPending" style="@style/AdminTab" android:text="Chờ duyệt"/>
+        <RadioButton android:id="@+id/rbProductActive" style="@style/AdminTab" android:text="Đang bán"/>
+        <RadioButton android:id="@+id/rbProductHidden" style="@style/AdminTab" android:text="Đã ẩn"/>
+    </RadioGroup>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="14dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Danh sách sản phẩm" android:textColor="@color/admin_text" android:textStyle="bold" android:textSize="17sp"/>
+        <Spinner android:id="@+id/spAdminProductSort" android:layout_width="wrap_content" android:layout_height="42dp"/>
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvAdminProducts" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="10dp"/>
+</LinearLayout>

@@ -1,0 +1,5 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp" android:layout_marginEnd="5dp" android:background="@drawable/admin_card">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Người dùng mới" android:textColor="@color/admin_muted"/>
+    <TextView android:id="@+id/tvNewUsers" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="386" android:textColor="@color/admin_text" android:textSize="22sp" android:textStyle="bold"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="↗ 15,3%" android:textColor="@color/admin_green"/>
+</LinearLayout>

@@ -1,0 +1,12 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="12dp" android:layout_marginBottom="12dp" android:background="@drawable/bg_sm_card">
+    <ImageView android:id="@+id/ivOrderProduct" android:layout_width="76dp" android:layout_height="76dp" android:scaleType="centerCrop" android:src="@drawable/ic_product_placeholder" android:contentDescription="Ảnh sản phẩm"/>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="12dp">
+        <TextView android:id="@+id/tvOrderProductName" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Máy tính Casio FX-580" android:textColor="@color/sm_text" android:textStyle="bold"/>
+        <TextView android:id="@+id/tvOrderQuantity" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="1 sản phẩm" android:textColor="@color/sm_subtext" android:textSize="11sp"/>
+        <TextView android:id="@+id/tvOrderPrice" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="200.000đ" android:textColor="@color/sm_primary" android:textStyle="bold" android:textSize="16sp"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="vertical">
+        <TextView android:id="@+id/tvOrderStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="8dp" android:text="Đang giao" android:textColor="@color/sm_warning" android:textSize="11sp" android:background="@drawable/bg_sm_status"/>
+        <TextView android:id="@+id/btnOrderDetail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="Xem chi tiết" android:textColor="@color/sm_primary" android:textStyle="bold" android:textSize="11sp"/>
+    </LinearLayout>
+</LinearLayout>

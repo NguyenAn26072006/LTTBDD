@@ -175,6 +175,7 @@
                 android:orientation="horizontal">
 
                 <TextView
+                    android:id="@+id/tvHomeBook"
                     android:layout_width="0dp"
                     android:layout_height="76dp"
                     android:layout_marginEnd="5dp"
@@ -187,6 +188,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tvHomeLaptop"
                     android:layout_width="0dp"
                     android:layout_height="76dp"
                     android:layout_marginHorizontal="5dp"
@@ -199,6 +201,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tvHomePhone"
                     android:layout_width="0dp"
                     android:layout_height="76dp"
                     android:layout_marginHorizontal="5dp"
@@ -211,6 +214,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tvHomeStudy"
                     android:layout_width="0dp"
                     android:layout_height="76dp"
                     android:layout_marginStart="5dp"
@@ -302,50 +306,6 @@
     </ScrollView>
 
     <!-- THANH ĐIỀU HƯỚNG DƯỚI -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="62dp"
-        android:background="#FFFFFF"
-        android:elevation="8dp"
-        android:gravity="center"
-        android:orientation="horizontal">
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="⌂\nTrang chủ"
-            android:textColor="#6548D8"
-            android:textSize="12sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="▦\nDanh mục"
-            android:textColor="#777777"
-            android:textSize="12sp" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="♡\nYêu thích"
-            android:textColor="#777777"
-            android:textSize="12sp" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="♙\nTài khoản"
-            android:textColor="#777777"
-            android:textSize="12sp" />
-    </LinearLayout>
+    <include layout="@layout/view_bottom_navigation"/>
 
 </LinearLayout>

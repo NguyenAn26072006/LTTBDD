@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FFFFFFFF</color>
+
+    <color name="sm_primary">#6B9BFF</color>
+    <color name="sm_primary_light">#253B60</color>
+    <color name="sm_background">#121826</color>
+    <color name="sm_card">#1E293B</color>
+    <color name="sm_text">#F1F5F9</color>
+    <color name="sm_subtext">#A0AEC0</color>
+    <color name="sm_green">#34D399</color>
+    <color name="sm_border">#354258</color>
+    <color name="sm_red">#FF6B6B</color>
+
+    <color name="sm_bg">#121826</color>
+    <color name="sm_blue">#6B9BFF</color>
+    <color name="sm_blue_light">#253B60</color>
+    <color name="sm_muted">#A0AEC0</color>
+
+    <color name="admin_bg">#121826</color>
+    <color name="admin_text">#F1F5F9</color>
+    <color name="admin_muted">#A0AEC0</color>
+    <color name="admin_blue">#6B9BFF</color>
+    <color name="admin_green">#34D399</color>
+</resources>

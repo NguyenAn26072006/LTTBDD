@@ -1,0 +1,28 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#FFFFFF">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="64dp" android:gravity="center_vertical" android:paddingHorizontal="14dp">
+        <TextView android:id="@+id/btnChatBack" android:layout_width="34dp" android:layout_height="48dp" android:gravity="center" android:text="‹" android:textSize="28sp" android:textColor="@color/admin_text"/>
+        <ImageView android:layout_width="42dp" android:layout_height="42dp" android:src="@drawable/admin_avatar" android:contentDescription="Ảnh đại diện"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="10dp">
+            <TextView android:id="@+id/tvChatName" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Nguyễn Thanh Tùng" android:textColor="@color/admin_text" android:textStyle="bold" android:textSize="17sp"/>
+            <TextView android:id="@+id/tvChatStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Đang hoạt động" android:textColor="@color/admin_muted" android:textSize="12sp"/>
+        </LinearLayout>
+        <TextView android:layout_width="30dp" android:layout_height="48dp" android:gravity="center" android:text="⋮" android:textSize="24sp"/>
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#EEEEEE"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:padding="16dp" android:text="Hôm nay, 09:41" android:textColor="@color/admin_muted"/>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+            <include layout="@layout/item_chat_received"/>
+            <include layout="@layout/item_chat_sent"/>
+            <include layout="@layout/item_chat_received"/>
+            <include layout="@layout/item_chat_sent"/>
+            <include layout="@layout/item_chat_received"/>
+            <include layout="@layout/item_chat_sent"/>
+        </LinearLayout>
+    </ScrollView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="64dp" android:gravity="center_vertical" android:padding="10dp">
+        <TextView android:layout_width="38dp" android:layout_height="48dp" android:gravity="center" android:text="＋" android:textSize="25sp"/>
+        <EditText android:id="@+id/edtChatMessage" android:layout_width="0dp" android:layout_height="46dp" android:layout_weight="1" android:hint="Nhập tin nhắn..." android:padding="12dp" android:background="@drawable/admin_chat_input"/>
+        <Button android:id="@+id/btnChatSend" android:layout_width="48dp" android:layout_height="48dp" android:text="↑" android:textColor="#FFFFFF" android:backgroundTint="@color/admin_blue"/>
+    </LinearLayout>
+</LinearLayout>

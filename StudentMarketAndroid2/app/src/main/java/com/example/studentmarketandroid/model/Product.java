@@ -1,6 +1,10 @@
+
 package com.example.studentmarketandroid.model;
+
 import com.google.gson.annotations.SerializedName;
+
 public class Product {
+
     public int id;
 
     @SerializedName("seller_id")
@@ -23,5 +27,18 @@ public class Product {
 
     @SerializedName("updated_at")
     public String updatedAt;
-}
 
+    @SerializedName("image_url")
+    public String imageUrl;
+
+    // Thông tin người bán
+    @SerializedName("seller_name")
+    public String sellerName;
+
+    @SerializedName("seller_university")
+    public String sellerUniversity;
+
+    // Thời gian thêm vào danh sách yêu thích
+    @SerializedName("favorite_created_at")
+    public String favoriteCreatedAt;
+}

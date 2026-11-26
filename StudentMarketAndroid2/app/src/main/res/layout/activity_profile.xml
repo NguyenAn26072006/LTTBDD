@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F6F7FC">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="STUDENT MARKET"
+                    android:textColor="#0645A8"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tài Khoản"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#172033"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="14dp"
+                android:background="@drawable/bg_sm_white_card"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="64dp"
+                        android:layout_height="64dp"
+                        android:gravity="center"
+                        android:text="👤"
+                        android:textSize="36sp"
+                        android:background="@drawable/bg_sm_chip"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingStart="12dp">
+
+                        <TextView
+                            android:id="@+id/tvProfileName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Nguyễn Văn A"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="#172033"/>
+
+                        <TextView
+                            android:id="@+id/tvProfileEmail"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="nguyenvana@gmail.com"
+                            android:textColor="#687386"/>
+                        <TextView
+                            android:id="@+id/tvProfilePhone"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Số điện thoại"
+                            android:textColor="#687386"/>
+                        <TextView
+                            android:id="@+id/tvProfileUniversity"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="● Sinh viên"
+                            android:textColor="#16834D"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnEditProfile"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_sm_chip"
+                    android:text="✎ Chỉnh sửa hồ sơ"
+                    android:textColor="#0645A8"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:padding="12dp"
+                android:background="@drawable/bg_sm_white_card"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="12\nĐã đăng"
+                    android:textColor="#0645A8"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="28\nĐơn hàng"
+                    android:textColor="#0645A8"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="4.9★\nĐánh giá (35)"
+                    android:textColor="#0645A8"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:padding="14dp"
+                android:background="@drawable/bg_sm_chip"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="◉ Điểm giao nhận"
+                    android:textStyle="bold"
+                    android:textColor="#0645A8"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Ưu tiên giao lưu trong ký túc xá"
+                    android:textColor="#426078"/>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Thông tin cá nhân"
+                android:textStyle="bold"
+                android:textColor="#687386"/>
+
+            <TextView
+                android:id="@+id/tvProfileAddress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="14dp"
+                android:background="@drawable/bg_sm_white_card"
+                android:text="⌖ Địa chỉ nhận hàng"
+                android:textColor="#172033"/>
+
+            <TextView
+                android:id="@+id/btnMyOrders"
+                style="@style/SMProfileMenuItem"
+                android:text="▣ Đơn hàng của tôi"/>
+
+            <TextView
+                android:id="@+id/btnMyListings"
+                style="@style/SMProfileMenuItem"
+                android:text="▤ Sản phẩm đã đăng bán"/>
+
+            <TextView
+                android:id="@+id/btnWishlist"
+                style="@style/SMProfileMenuItem"
+                android:text="♡ Sản phẩm yêu thích (Wishlist)"/>
+
+            <TextView
+                android:id="@+id/btnMyReviews"
+                style="@style/SMProfileMenuItem"
+                android:text="☆ Đánh giá của tôi"/>
+
+            <TextView
+                android:id="@+id/btnAppSettings"
+                style="@style/SMProfileMenuItem"
+                android:text="⚙ Cài đặt ứng dụng"/>
+
+            <TextView
+                android:id="@+id/btnStudentSupport"
+                style="@style/SMProfileMenuItem"
+                android:text="ⓘ Trung tâm hỗ trợ sinh viên"/>
+
+            <TextView
+                android:id="@+id/btnLogout"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:gravity="center"
+                android:text="⇥ Đăng xuất tài khoản"
+                android:textColor="#D04444"
+                android:textStyle="bold"/>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <include layout="@layout/view_bottom_navigation"/>
+
+</LinearLayout>

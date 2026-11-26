@@ -15,8 +15,19 @@
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:padding="10dp" android:background="@drawable/bg_sm_chip" android:text="Tình trạng: Mới 95% – Không quăn mép, không ghi chú bẩn, giữ bìa bóng cẩn thận." android:textColor="@color/sm_text"/>
             </LinearLayout>
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="12dp" android:padding="14dp" android:background="@drawable/bg_sm_card" android:orientation="vertical">
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="👤 Lê Minh Tuấn Xem trang" android:textColor="@color/sm_text" android:textStyle="bold" android:textSize="17sp"/>
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="✓ Đã xác minh thẻ SV\nĐH Bách Khoa TP.HCM\nKhoa Khoa học , Kỹ thuật Máy tính\nĐã tham gia 8 tháng • Phản hồi trong 5 phút\n★ 4.9/5.0 (42 giao dịch thành công)" android:textColor="@color/sm_subtext"/>
+                <TextView  android:id="@+id/tvSellerName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="👤 Lê Minh Tuấn Xem trang"
+
+                    android:textColor="@color/sm_text"
+                    android:textStyle="bold"
+                    android:textSize="17sp"/>
+                <TextView android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/tvSellerInfo"
+                    android:text="✓ Đã xác minh thẻ SV\nĐH Bách Khoa TP.HCM\nKhoa Khoa học , Kỹ thuật Máy tính\nĐã tham gia 8 tháng • Phản hồi trong 5 phút\n★ 4.9/5.0 (42 giao dịch thành công)"
+                    android:textColor="@color/sm_subtext"/>
             </LinearLayout>
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="12dp" android:padding="14dp" android:background="@drawable/bg_sm_card" android:orientation="vertical">
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Mô tả sản phẩm" android:textColor="@color/sm_text" android:textStyle="bold" android:textSize="18sp"/>

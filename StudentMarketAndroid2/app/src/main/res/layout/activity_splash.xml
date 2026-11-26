@@ -1,0 +1,23 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#0645A8">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_horizontal" android:padding="24dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="✿ Cộng đồng SV VN" android:textColor="#DDEAFF" android:textStyle="bold"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="● Trực tuyến" android:textColor="#B8F4D2"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <TextView android:layout_width="112dp" android:layout_height="112dp" android:gravity="center" android:background="@drawable/bg_sm_logo" android:text="▣" android:textSize="48sp" android:textColor="#0750B8"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="Student Market" android:textColor="#FFFFFF" android:textSize="28sp" android:textStyle="bold"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Mua bán đồ cũ – Kết nối sinh viên" android:textColor="#EAF2FF" android:textSize="16sp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:padding="10dp" android:background="@drawable/bg_sm_chip_blue" android:text="♧ Tiết kiệm · Tiện lợi · Thân thiện" android:textColor="#FFFFFF"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="12dp" android:gravity="center_vertical" android:background="@drawable/bg_sm_card_blue">
+            <TextView android:layout_width="56dp" android:layout_height="56dp" android:gravity="center" android:text="🤝" android:textSize="30sp" android:background="@drawable/bg_sm_input"/>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingStart="12dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⚡ Trao đổi trong ký túc xá" android:textColor="#8EF0B5" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Giáo trình, đồ gia dụng, phòng trọ, laptop cũ từ các bạn sinh viên uy tín." android:textColor="#EAF2FF"/>
+            </LinearLayout>
+        </LinearLayout>
+        <ProgressBar android:layout_width="28dp" android:layout_height="28dp" android:layout_marginTop="20dp" android:indeterminateTint="#BBD5FF"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" android:text="Đang khởi tạo v1.0.0" android:textColor="#D7E6FF"/>
+    </LinearLayout>
+</FrameLayout>

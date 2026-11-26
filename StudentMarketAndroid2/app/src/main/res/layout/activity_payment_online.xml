@@ -1,0 +1,15 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="20dp" android:background="@color/sm_bg">
+    <include layout="@layout/include_top_bar1"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="110dp" android:orientation="vertical" android:padding="20dp" android:layout_marginTop="16dp" android:background="@drawable/bg_sm_info">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TỔNG THANH TOÁN VNPAY" android:textColor="@color/sm_subtext" android:textStyle="bold" android:textSize="11sp"/>
+        <TextView android:id="@+id/tvOnlineTotal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="4.725.000đ" android:textColor="@color/sm_primary" android:textSize="28sp" android:textStyle="bold"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="330dp" android:orientation="vertical" android:gravity="center" android:padding="20dp" android:layout_marginTop="20dp" android:background="@drawable/bg_sm_card">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Quét mã QR để thanh toán" android:textColor="@color/sm_text" android:textSize="16sp" android:textStyle="bold"/>
+        <ImageView android:id="@+id/ivPaymentQr" android:layout_width="190dp" android:layout_height="190dp" android:layout_marginTop="20dp" android:src="@drawable/ic_qr_placeholder" android:contentDescription="Mã QR thanh toán"/>
+        <TextView android:id="@+id/tvPaymentOrderCode" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="Mã đơn hàng: UL20261107001" android:textColor="@color/sm_subtext" android:textStyle="bold" android:textSize="12sp"/>
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:layout_marginTop="16dp" android:text="Mở ứng dụng ngân hàng hoặc ví hỗ trợ VNPAY và quét mã QR phía trên." android:textColor="@color/sm_subtext" android:textSize="12sp"/>
+    <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+    <Button android:id="@+id/btnPaymentDone" android:layout_width="match_parent" android:layout_height="52dp" android:text="Tôi đã thanh toán" android:textColor="#FFFFFF" android:backgroundTint="@color/sm_primary"/>
+</LinearLayout>

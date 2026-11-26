@@ -1,0 +1,18 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="20dp" android:background="@color/sm_bg">
+    <include layout="@layout/include_top_bar1"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp" android:layout_marginTop="16dp" android:background="@drawable/bg_sm_card">
+        <TextView android:id="@+id/tvTrackingProductName" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Bao đi học" android:textColor="@color/sm_text" android:textStyle="bold" android:textSize="16sp"/>
+        <TextView android:id="@+id/tvTrackingStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Đang giao" android:textColor="@color/sm_warning"/>
+        <TextView android:id="@+id/tvTrackingOrderCode" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Đơn hàng #UL20261107001" android:textColor="@color/sm_subtext" android:textSize="12sp"/>
+        <TextView android:id="@+id/tvEstimatedDelivery" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Dự kiến giao: 09/11/2026" android:textColor="@color/sm_primary" android:textStyle="bold"/>
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="26dp" android:text="Hành trình đơn hàng" android:textColor="@color/sm_text" android:textSize="17sp" android:textStyle="bold"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:paddingTop="18dp">
+        <include layout="@layout/item_tracking_done"/>
+        <include layout="@layout/item_tracking_done"/>
+        <include layout="@layout/item_tracking_done"/>
+        <include layout="@layout/item_tracking_current"/>
+        <include layout="@layout/item_tracking_pending"/>
+    </LinearLayout>
+    <TextView android:id="@+id/btnContactSeller" android:layout_width="match_parent" android:layout_height="54dp" android:gravity="center_vertical" android:padding="16dp" android:background="@drawable/bg_sm_card" android:text="Cần hỗ trợ? Liên hệ người bán" android:textColor="@color/sm_primary" android:textStyle="bold"/>
+</LinearLayout>

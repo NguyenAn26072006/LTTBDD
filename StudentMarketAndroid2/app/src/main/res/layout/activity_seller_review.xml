@@ -1,0 +1,23 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#FFFFFF">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="22dp">
+        <TextView android:id="@+id/btnReviewBack" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:text="‹ Đánh giá người bán" android:textColor="@color/admin_text" android:textSize="21sp" android:textStyle="bold"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="84dp" android:gravity="center_vertical" android:padding="12dp" android:layout_marginTop="20dp" android:background="@drawable/admin_card">
+            <ImageView android:layout_width="58dp" android:layout_height="58dp" android:src="@drawable/admin_avatar" android:contentDescription="Ảnh cửa hàng"/>
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="12dp">
+                <TextView android:id="@+id/tvReviewSellerName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Mây Studio ✓" android:textColor="@color/admin_text" android:textStyle="bold" android:textSize="17sp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Cửa hàng trên Student Market" android:textColor="@color/admin_muted" android:textSize="12sp"/>
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:layout_marginTop="46dp" android:text="Bạn thấy cửa hàng thế nào?" android:textColor="@color/admin_text" android:textSize="21sp" android:textStyle="bold"/>
+        <RatingBar android:id="@+id/ratingSeller" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:layout_marginTop="14dp" android:numStars="5" android:stepSize="1" android:rating="5" android:progressTint="@color/admin_blue"/>
+        <TextView android:id="@+id/tvRatingLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="Rất hài lòng" android:textColor="@color/admin_blue"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="42dp" android:text="Điều gì khiến bạn hài lòng?" android:textColor="@color/admin_text" android:textStyle="bold"/>
+        <CheckBox android:id="@+id/cbFastDelivery" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Giao hàng nhanh" android:checked="true"/>
+        <CheckBox android:id="@+id/cbGoodProduct" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Sản phẩm tốt" android:checked="true"/>
+        <CheckBox android:id="@+id/cbGoodSupport" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tư vấn nhiệt tình"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="Chia sẻ thêm trải nghiệm (không bắt buộc)" android:textColor="@color/admin_text" android:textStyle="bold"/>
+        <EditText android:id="@+id/edtSellerReview" android:layout_width="match_parent" android:layout_height="145dp" android:layout_marginTop="10dp" android:gravity="top" android:padding="14dp" android:hint="Sản phẩm, cách phục vụ hay điều bạn ấn tượng về cửa hàng..." android:maxLength="500" android:inputType="textMultiLine" android:background="@drawable/admin_input"/>
+        <Button android:id="@+id/btnSubmitSellerReview" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="24dp" android:text="Gửi đánh giá" android:textColor="#FFFFFF" android:backgroundTint="@color/admin_blue"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:layout_marginTop="12dp" android:text="Đánh giá của bạn sẽ được công khai." android:textColor="@color/admin_muted" android:textSize="12sp"/>
+    </LinearLayout>
+</ScrollView>

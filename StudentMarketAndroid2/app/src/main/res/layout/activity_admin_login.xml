@@ -1,0 +1,13 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="24dp" android:background="@color/admin_bg">
+    <TextView android:id="@+id/btnAdminBack" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:text="‹ Quay lại" android:textColor="@color/admin_text"/>
+    <Space android:layout_width="match_parent" android:layout_height="65dp"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="▣ Student Market" android:textColor="@color/admin_blue" android:textSize="25sp" android:textStyle="bold"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="48dp" android:text="Đăng nhập quản trị" android:textColor="@color/admin_text" android:textSize="25sp" android:textStyle="bold"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Chào mừng trở lại! Đăng nhập để quản lý Student Market." android:textColor="@color/admin_muted"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="30dp" android:text="Email" android:textColor="@color/admin_text" android:textStyle="bold"/>
+    <EditText android:id="@+id/edtAdminEmail" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="8dp" android:padding="14dp" android:hint="Nhập email quản trị" android:inputType="textEmailAddress" android:background="@drawable/admin_input"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="Mật khẩu" android:textColor="@color/admin_text" android:textStyle="bold"/>
+    <EditText android:id="@+id/edtAdminPassword" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="8dp" android:padding="14dp" android:hint="Nhập mật khẩu" android:inputType="textPassword" android:background="@drawable/admin_input"/>
+    <Button android:id="@+id/btnAdminLogin" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="28dp" android:text="Đăng nhập" android:textColor="#FFFFFF" android:backgroundTint="@color/admin_blue"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:layout_marginTop="18dp" android:text="Chỉ dành cho quản trị viên được cấp quyền." android:textColor="@color/admin_muted" android:textSize="12sp"/>
+</LinearLayout>

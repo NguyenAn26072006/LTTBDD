@@ -1,0 +1,14 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="18dp" android:background="@color/admin_bg">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="▣ Student Market QUẢN TRỊ" android:textColor="@color/admin_blue" android:textStyle="bold" android:textSize="18sp"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:text="Quản lý người dùng" android:textColor="@color/admin_text" android:textSize="25sp" android:textStyle="bold"/>
+    <TextView android:id="@+id/tvUserSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="1.248 tài khoản · 24 mới tháng này" android:textColor="@color/admin_muted"/>
+    <EditText android:id="@+id/edtSearchUser" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="18dp" android:padding="14dp" android:hint="Tìm theo tên hoặc email" android:background="@drawable/admin_input"/>
+    <RadioGroup android:id="@+id/rgUserFilter" android:layout_width="match_parent" android:layout_height="48dp" android:orientation="horizontal" android:layout_marginTop="10dp">
+        <RadioButton android:id="@+id/rbUserAll" style="@style/AdminTab" android:text="Tất cả" android:checked="true"/>
+        <RadioButton android:id="@+id/rbUserActive" style="@style/AdminTab" android:text="Hoạt động"/>
+        <RadioButton android:id="@+id/rbUserPending" style="@style/AdminTab" android:text="Chờ duyệt"/>
+        <RadioButton android:id="@+id/rbUserLocked" style="@style/AdminTab" android:text="Đã khóa"/>
+    </RadioGroup>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Danh sách người dùng Mới nhất" android:textColor="@color/admin_text" android:textStyle="bold"/>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvAdminUsers" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="10dp"/>
+</LinearLayout>

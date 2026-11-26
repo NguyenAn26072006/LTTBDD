@@ -1,0 +1,10 @@
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="end"
+    android:layout_marginStart="65dp"
+    android:layout_marginBottom="14dp"
+    android:padding="15dp"
+    android:text="Đèn học này 150.000đ nhé. Mình mới dùng được 2 tháng thôi."
+    android:textColor="#FFFFFF"
+    android:background="@drawable/chat_sent"/>

@@ -1,7 +1,20 @@
+
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.StudentMarketAndroid" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+
+    <style name="Base.Theme.StudentMarketAndroid"
+        parent="Theme.Material3.DayNight.NoActionBar">
+
+        <item name="colorPrimary">@color/sm_primary</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+
+        <item name="android:colorBackground">@color/sm_background</item>
+        <item name="colorSurface">@color/sm_card</item>
+        <item name="colorOnSurface">@color/sm_text</item>
+
+        <item name="android:statusBarColor">@color/sm_background</item>
+        <item name="android:navigationBarColor">@color/sm_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+
     </style>
+
 </resources>

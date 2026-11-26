@@ -17,6 +17,32 @@
 
     <color name="sm_muted">#75809A</color>
 
-
+    <color name="admin_bg">#F7F9FE</color>
+    <color name="admin_text">#18243A</color>
+    <color name="admin_muted">#7D8BA3</color>
+    <color name="admin_blue">#2863E8</color>
+    <color name="admin_green">#15966A</color>
+    <style name="AdminTab">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:button">@null</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/admin_text</item>
+        <item name="android:background">@drawable/admin_chip</item>
+    </style>
+    <style name="AdminAction">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/admin_blue</item>
+        <item name="android:backgroundTint">#EEF4FF</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
 
 </resources>

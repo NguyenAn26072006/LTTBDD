@@ -1,0 +1,51 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="20dp" android:background="@color/sm_bg">
+    <include layout="@layout/include_top_bar1"/>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_sm_card">
+
+        <TextView
+            android:id="@+id/tvPaymentProductName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Sản phẩm: Đang tải..."
+            android:textColor="@color/sm_text"
+            android:textStyle="bold"
+            android:textSize="15sp"/>
+
+        <TextView
+            android:id="@+id/tvPaymentAddress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Địa chỉ nhận hàng: Đang tải..."
+            android:textColor="@color/sm_subtext"
+            android:textSize="14sp"/>
+
+        <TextView
+            android:id="@+id/tvPaymentTotal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Tổng thanh toán: 0đ"
+            android:textColor="@color/sm_primary"
+            android:textStyle="bold"
+            android:textSize="17sp"/>
+
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Bạn muốn thanh toán như thế nào?" android:textColor="@color/sm_text" android:textStyle="bold" android:textSize="16sp" android:layout_marginTop="10dp"/>
+    <RadioGroup android:id="@+id/rgPaymentMethod" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp">
+        <RadioButton android:id="@+id/rbCod" android:layout_width="match_parent" android:layout_height="92dp" android:padding="16dp" android:background="@drawable/bg_sm_card" android:buttonTint="@color/sm_primary" android:text="₫ Thanh toán khi nhận hàng Trả tiền trực tiếp cho người giao" android:textColor="@color/sm_text" android:checked="true"/>
+        <RadioButton android:id="@+id/rbVnpay" android:layout_width="match_parent" android:layout_height="92dp" android:layout_marginTop="14dp" android:padding="16dp" android:background="@drawable/bg_sm_card" android:buttonTint="@color/sm_primary" android:text="V Ví điện tử VNPAY Quét mã QR hoặc thanh toán online" android:textColor="@color/sm_text"/>
+    </RadioGroup>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp" android:layout_marginTop="24dp" android:background="@drawable/bg_sm_card">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Lưu ý khi mua đồ cũ" android:textColor="@color/sm_text" android:textStyle="bold"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="• Kiểm tra kỹ tình trạng sản phẩm khi nhận. • Chỉ xác nhận đã nhận khi hàng đúng mô tả." android:textColor="@color/sm_subtext" android:textSize="12sp"/>
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+    <Button android:id="@+id/btnConfirmPaymentMethod" android:layout_width="match_parent" android:layout_height="52dp" android:text="Xác nhận phương thức" android:textColor="#FFFFFF" android:backgroundTint="@color/sm_primary"/>
+</LinearLayout>

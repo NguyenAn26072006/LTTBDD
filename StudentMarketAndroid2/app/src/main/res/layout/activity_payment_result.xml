@@ -1,0 +1,14 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="20dp" android:gravity="center_horizontal" android:background="@color/sm_bg">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Kết quả thanh toán" android:textColor="@color/sm_text" android:textSize="23sp" android:textStyle="bold"/>
+    <TextView android:layout_width="112dp" android:layout_height="112dp" android:layout_marginTop="54dp" android:gravity="center" android:text="✓" android:textSize="58sp" android:textColor="@color/sm_success" android:background="@drawable/bg_sm_success_circle"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:layout_marginTop="16dp" android:text="Thanh toán thành công!" android:textColor="@color/sm_text" android:textSize="23sp" android:textStyle="bold"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:layout_marginTop="8dp" android:text="Đơn hàng của bạn đã được ghi nhận." android:textColor="@color/sm_subtext"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp" android:layout_marginTop="36dp" android:background="@drawable/bg_sm_card">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Thông tin giao dịch" android:textColor="@color/sm_text" android:textStyle="bold" android:textSize="16sp"/>
+        <TextView android:id="@+id/tvResultOrderCode" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Mã đơn hàng: UL20261107001" android:textColor="@color/sm_subtext"/>
+        <TextView android:id="@+id/tvResultMethod" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Phương thức: VNPAY" android:textColor="@color/sm_subtext"/>
+        <TextView android:id="@+id/tvResultAmount" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Số tiền: 4.725.000đ" android:textColor="@color/sm_primary" android:textStyle="bold"/>
+    </LinearLayout>
+    <Button android:id="@+id/btnViewOrder" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="42dp" android:text="Xem đơn hàng" android:textColor="#FFFFFF" android:backgroundTint="@color/sm_primary"/>
+    <Button android:id="@+id/btnGoHomeAfterPayment" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="10dp" android:text="Về trang chủ" android:textColor="@color/sm_primary" android:backgroundTint="#FFFFFF"/>
+</LinearLayout>

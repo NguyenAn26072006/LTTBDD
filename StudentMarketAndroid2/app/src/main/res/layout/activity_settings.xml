@@ -1,0 +1,46 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#F6F7FC">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="52dp" android:gravity="center_vertical">
+            <TextView android:id="@+id/tvSettingsBack" android:layout_width="48dp" android:layout_height="wrap_content" android:text="←" android:textSize="26sp" android:textColor="#172033"/>
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Cài Đặt" android:textSize="20sp" android:textStyle="bold" android:textColor="#172033"/>
+            <TextView android:layout_width="40dp" android:layout_height="wrap_content" android:text="👤" android:textSize="22sp"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:padding="14dp" android:background="@drawable/bg_sm_white_card" android:gravity="center_vertical">
+            <TextView android:layout_width="52dp" android:layout_height="52dp" android:gravity="center" android:text="👤" android:textSize="30sp" android:background="@drawable/bg_sm_chip"/>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingStart="12dp">
+                <TextView android:id="@+id/tvSettingsName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Nguyễn Mai Linh" android:textStyle="bold" android:textColor="#172033"/>
+                <TextView android:id="@+id/tvSettingsUniversity" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ĐH Kinh tế Quốc dân (NEU) • K63" android:textColor="#687386"/>
+            </LinearLayout>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="✓ Đã xác thực SV" android:textColor="#16834D"/>
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="TÀI KHOẢN" android:textStyle="bold" android:textColor="#687386"/>
+        <TextView android:id="@+id/btnChangePassword" style="@style/SMProfileMenuItem" android:text="▣ Đổi mật khẩu ›"/>
+        <TextView android:id="@+id/btnSocialAccounts" style="@style/SMProfileMenuItem" android:text="◎ Liên kết mạng xã hội 2 đã nối"/>
+        <TextView android:id="@+id/btnDeleteAccount" style="@style/SMProfileMenuItem" android:text="▤ Xóa tài khoản" android:textColor="#D04444"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="TÙY CHỈNH" android:textStyle="bold" android:textColor="#687386"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="14dp" android:background="@drawable/bg_sm_white_card" android:orientation="horizontal" android:gravity="center_vertical">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="♧ Thông báo đẩy" android:textStyle="bold" android:textColor="#172033"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tin nhắn và cập nhật món hàng" android:textColor="#687386"/>
+            </LinearLayout>
+            <Switch android:id="@+id/swPushNotifications" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true"/>
+        </LinearLayout>
+        <TextView android:id="@+id/btnLanguage" style="@style/SMProfileMenuItem" android:text="文 Ngôn ngữ Tiếng Việt ›"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="14dp" android:background="@drawable/bg_sm_white_card" android:orientation="horizontal" android:gravity="center_vertical">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="◐ Chế độ tối (Dark mode)" android:textStyle="bold" android:textColor="#172033"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tối ưu ban đêm khi ôn thi" android:textColor="#687386"/>
+            </LinearLayout>
+            <Switch android:id="@+id/swDarkMode" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="KHÁC và THÔNG TIN" android:textStyle="bold" android:textColor="#687386"/>
+        <TextView android:id="@+id/btnTerms" style="@style/SMProfileMenuItem" android:text="♧ Điều khoản sử dụng"/>
+        <TextView android:id="@+id/btnPrivacy" style="@style/SMProfileMenuItem" android:text="♧ Chính sách bảo mật"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="14dp" android:background="@drawable/bg_sm_white_card" android:text="Phiên bản ứng dụng\nv1.0.0 (Build 240)" android:textColor="#687386"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:padding="14dp" android:background="@drawable/bg_sm_chip" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Cần hỗ trợ tại ký túc xá?\nĐội ngũ sinh viên phản hồi dưới 5 phút" android:textColor="#28445F"/>
+            <Button android:id="@+id/btnChatSupport" android:layout_width="wrap_content" android:layout_height="42dp" android:background="@drawable/bg_sm_primary" android:text="Chat ngay" android:textColor="#FFFFFF"/>
+        </LinearLayout>
+        <TextView android:id="@+id/btnSettingsLogout" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="12dp" android:gravity="center" android:text="⇥ Đăng xuất" android:textColor="#D04444" android:textStyle="bold"/>
+    </LinearLayout>
+</ScrollView>

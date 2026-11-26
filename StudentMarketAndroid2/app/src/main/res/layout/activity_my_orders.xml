@@ -1,0 +1,16 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="20dp" android:background="@color/sm_bg">
+    <include layout="@layout/include_top_bar1"/>
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="12dp" android:scrollbars="none">
+        <RadioGroup android:id="@+id/rgOrderFilter" android:layout_width="wrap_content" android:layout_height="match_parent" android:orientation="horizontal">
+            <RadioButton android:id="@+id/rbAllOrders" style="@style/SMOrderTab" android:text="Tất cả" android:checked="true"/>
+            <RadioButton android:id="@+id/rbPendingOrders" style="@style/SMOrderTab" android:text="Chờ xác nhận"/>
+            <RadioButton android:id="@+id/rbShippingOrders" style="@style/SMOrderTab" android:text="Đang giao"/>
+            <RadioButton android:id="@+id/rbDeliveredOrders" style="@style/SMOrderTab" android:text="Đã giao"/>
+        </RadioGroup>
+    </HorizontalScrollView>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvMyOrders" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="16dp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:background="@drawable/bg_sm_info">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Mẹo mua sắm an toàn" android:textColor="@color/sm_text" android:textStyle="bold"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Trao đổi với người bán trong ứng dụng." android:textColor="@color/sm_subtext" android:textSize="12sp"/>
+    </LinearLayout>
+</LinearLayout>

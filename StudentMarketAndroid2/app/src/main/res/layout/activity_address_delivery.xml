@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/sm_bg"
+    android:padding="16dp">
+
+    <include layout="@layout/include_top_bar1" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Chọn địa chỉ nhận hàng"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="@color/sm_text"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="12dp" />
+
+    <RadioGroup
+        android:id="@+id/rgAddresses"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+    <TextView
+        android:id="@+id/tvNoAddress"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Bạn chưa có địa chỉ nhận hàng."
+        android:textColor="@color/sm_subtext"
+        android:visibility="gone"
+        android:padding="12dp" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <Button
+        android:id="@+id/btnContinuePayment"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="Tiếp tục thanh toán"
+        android:textColor="@android:color/white"
+        android:backgroundTint="@color/sm_primary" />
+
+</LinearLayout>

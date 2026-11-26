@@ -1,0 +1,18 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp" android:layout_marginBottom="12dp" android:background="@drawable/admin_card">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <ImageView android:id="@+id/ivUserAvatar" android:layout_width="52dp" android:layout_height="52dp" android:src="@drawable/admin_avatar" android:contentDescription="Ảnh đại diện"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="12dp">
+            <TextView android:id="@+id/tvUserName" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Nguyễn Minh Anh" android:textColor="@color/admin_text" android:textStyle="bold" android:textSize="16sp"/>
+            <TextView android:id="@+id/tvUserEmail" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="minhanh.nguyen@gmail.com" android:textColor="@color/admin_muted" android:textSize="12sp"/>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="10dp">
+        <TextView android:id="@+id/tvUserRole" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="7dp" android:text="Quản trị viên" android:textColor="@color/admin_blue" android:background="@drawable/admin_chip"/>
+        <TextView android:id="@+id/tvUserStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="right|center_vertical" android:text="● Hoạt động" android:textColor="@color/admin_green"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="42dp" android:orientation="horizontal" android:layout_marginTop="8dp">
+        <Button android:id="@+id/btnUserDetail" style="@style/AdminAction" android:text="Chi tiết"/>
+        <Button android:id="@+id/btnUserEdit" style="@style/AdminAction" android:text="Chỉnh sửa"/>
+        <Button android:id="@+id/btnUserLock" style="@style/AdminAction" android:text="Khóa"/>
+    </LinearLayout>
+</LinearLayout>

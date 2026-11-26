@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sm_success">#4C9B5A</color>
+    <color name="sm_warning">#F0785E</color>
+
+    <style name="SMOrderTab">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:button">@null</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/sm_primary</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:background">@drawable/bg_sm_chip</item>
+    </style>
+</resources>
