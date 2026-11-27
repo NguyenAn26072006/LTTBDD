@@ -2,11 +2,12 @@
 package com.example.studentmarketandroid;
 
 import android.os.Bundle;
+import android.content.Intent;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.content.Intent;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.bumptech.glide.Glide;
@@ -14,7 +15,10 @@ import com.example.studentmarketandroid.api.ApiService;
 import com.example.studentmarketandroid.api.RetrofitClient;
 import com.example.studentmarketandroid.model.Product;
 import com.example.studentmarketandroid.model.Seller;
+import com.example.studentmarketandroid.repository.ChatRepository;
+
 import java.text.DecimalFormat;
+import java.util.Map;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -28,8 +32,11 @@ public class ProductDetailActivity extends AppCompatActivity {
     private TextView tvSellerInfo;
     private TextView tvDetailPrice;
     private TextView tvDetailDescription;
+
     private Button btnMessageSeller;
     private Button btnBuyNow;
+
+    private int currentProductId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,14 +47,19 @@ public class ProductDetailActivity extends AppCompatActivity {
         tvDetailName = findViewById(R.id.tvDetailName);
         tvDetailPrice = findViewById(R.id.tvDetailPrice);
         tvDetailDescription = findViewById(R.id.tvDetailDescription);
+
         btnMessageSeller = findViewById(R.id.btnMessageSeller);
         btnBuyNow = findViewById(R.id.btnBuyNow);
+
         tvSellerName = findViewById(R.id.tvSellerName);
         tvSellerInfo = findViewById(R.id.tvSellerInfo);
+
         int productId = getIntent().getIntExtra("product_id", -1);
+        currentProductId = productId;
 
         if (productId == -1) {
-            Toast.makeText(this, "Không tìm thấy sản phẩm",
+            Toast.makeText(this,
+                    "Không tìm thấy sản phẩm",
                     Toast.LENGTH_SHORT).show();
             finish();
             return;
@@ -56,12 +68,14 @@ public class ProductDetailActivity extends AppCompatActivity {
         loadProductDetail(productId);
         loadProductSeller(productId);
 
+        // NHẮN TIN NGƯỜI BÁN
         btnMessageSeller.setOnClickListener(v ->
-                Toast.makeText(this, "Chức năng nhắn tin đang phát triển",
-                        Toast.LENGTH_SHORT).show()
+                openConversation(productId)
         );
 
+        // MUA NGAY
         btnBuyNow.setOnClickListener(v -> {
+
             Intent intent = new Intent(
                     ProductDetailActivity.this,
                     CheckoutActivity.class
@@ -73,22 +87,117 @@ public class ProductDetailActivity extends AppCompatActivity {
         });
     }
 
+    // ================= MỞ CUỘC TRÒ CHUYỆN =================
+
+    private void openConversation(int productId) {
+
+        btnMessageSeller.setEnabled(false);
+        btnMessageSeller.setText("Đang kết nối...");
+
+        ChatRepository.createConversation(
+                productId,
+                new ChatRepository.ChatCallback() {
+
+                    @Override
+                    public void onSuccess(Map<String, Object> result) {
+
+                        btnMessageSeller.setEnabled(true);
+                        btnMessageSeller.setText("Nhắn tin");
+
+                        Object conversationIdValue =
+                                result.get("conversationId");
+
+                        if (conversationIdValue == null) {
+                            Toast.makeText(
+                                    ProductDetailActivity.this,
+                                    "Không nhận được mã cuộc trò chuyện",
+                                    Toast.LENGTH_LONG
+                            ).show();
+                            return;
+                        }
+
+                        String conversationId =
+                                conversationIdValue.toString();
+
+                        String productName =
+                                result.get("productName") != null
+                                        ? result.get("productName").toString()
+                                        : tvDetailName.getText().toString();
+
+                        String sellerName =
+                                result.get("sellerName") != null
+                                        ? result.get("sellerName").toString()
+                                        : "Người bán";
+
+                        // Chuyển sang màn hình Chat
+                        Intent intent = new Intent(
+                                ProductDetailActivity.this,
+                                ChatActivity.class
+                        );
+
+                        intent.putExtra(
+                                "conversationId",
+                                conversationId
+                        );
+
+                        intent.putExtra(
+                                "productId",
+                                productId
+                        );
+
+                        intent.putExtra(
+                                "productName",
+                                productName
+                        );
+
+                        intent.putExtra(
+                                "sellerName",
+                                sellerName
+                        );
+
+                        startActivity(intent);
+                    }
+
+                    @Override
+                    public void onError(String message) {
+
+                        btnMessageSeller.setEnabled(true);
+                        btnMessageSeller.setText("Nhắn tin");
+
+                        Toast.makeText(
+                                ProductDetailActivity.this,
+                                message,
+                                Toast.LENGTH_LONG
+                        ).show();
+                    }
+                }
+        );
+    }
+
+    // ================= CHI TIẾT SẢN PHẨM =================
+
     private void loadProductDetail(int productId) {
+
         ApiService apiService = RetrofitClient.getApiService();
 
         apiService.getProductById(productId).enqueue(new Callback<Product>() {
+
             @Override
             public void onResponse(
                     Call<Product> call,
                     Response<Product> response) {
 
                 if (response.isSuccessful() && response.body() != null) {
+
                     Product product = response.body();
 
                     tvDetailName.setText(product.name);
 
                     DecimalFormat formatter = new DecimalFormat("#,###");
-                    tvDetailPrice.setText(formatter.format(product.price) + "₫");
+
+                    tvDetailPrice.setText(
+                            formatter.format(product.price) + "₫"
+                    );
 
                     tvDetailDescription.setText(
                             product.description == null
@@ -96,34 +205,58 @@ public class ProductDetailActivity extends AppCompatActivity {
                                     : product.description
                     );
 
-                    if (product.imageUrl != null
-                            && !product.imageUrl.isEmpty()) {
 
-                        String imageUrl =
-                                "http://10.0.2.2:8080"+ product.imageUrl;
+                    String imageUrl = product.imageUrl;
+
+                    if (imageUrl != null && !imageUrl.trim().isEmpty()) {
+
+                        String fullImageUrl;
+
+                        if (imageUrl.startsWith("http://")
+                                || imageUrl.startsWith("https://")) {
+                            fullImageUrl = imageUrl;
+                        } else {
+                            fullImageUrl =
+                                    "https://poison-almost-abc-apps.trycloudflare.com"
+                                            + (imageUrl.startsWith("/") ? imageUrl : "/" + imageUrl);
+                        }
 
                         Glide.with(ProductDetailActivity.this)
-                                .load(imageUrl)
+                                .load(fullImageUrl)
                                 .placeholder(android.R.drawable.ic_menu_gallery)
                                 .error(android.R.drawable.ic_menu_gallery)
                                 .centerCrop()
                                 .into(imgDetailProduct);
+
+                    } else {
+                        Glide.with(ProductDetailActivity.this)
+                                .load(android.R.drawable.ic_menu_gallery)
+                                .into(imgDetailProduct);
                     }
+
                 } else {
-                    Toast.makeText(ProductDetailActivity.this,
+
+                    Toast.makeText(
+                            ProductDetailActivity.this,
                             "Không lấy được chi tiết sản phẩm",
-                            Toast.LENGTH_SHORT).show();
+                            Toast.LENGTH_SHORT
+                    ).show();
                 }
             }
 
             @Override
             public void onFailure(Call<Product> call, Throwable t) {
-                Toast.makeText(ProductDetailActivity.this,
+
+                Toast.makeText(
+                        ProductDetailActivity.this,
                         "Lỗi kết nối: " + t.getMessage(),
-                        Toast.LENGTH_LONG).show();
+                        Toast.LENGTH_LONG
+                ).show();
             }
         });
     }
+
+    // ================= THÔNG TIN NGƯỜI BÁN =================
 
     private void loadProductSeller(int productId) {
 
@@ -148,35 +281,30 @@ public class ProductDetailActivity extends AppCompatActivity {
 
                     if (seller.university != null
                             && !seller.university.isEmpty()) {
+
                         info.append(seller.university).append("\n");
                     }
 
                     if (seller.phone != null
                             && !seller.phone.isEmpty()) {
+
                         info.append("Số điện thoại: ")
                                 .append(seller.phone)
                                 .append("\n");
                     }
 
                     if (seller.createdAt != null) {
+
                         info.append("Ngày tham gia: ")
                                 .append(seller.createdAt);
                     }
 
                     tvSellerInfo.setText(info.toString());
 
-                    if (seller.avatarUrl != null
-                            && !seller.avatarUrl.isEmpty()) {
-
-                        String avatarUrl =
-                                "http://10.0.2.2:8080" + seller.avatarUrl;
-
-                        // Nếu sau này giao diện có ImageView avatar,
-                        // có thể dùng Glide để hiển thị ảnh đại diện.
-                    }
-
                 } else {
+
                     tvSellerName.setText("Thông tin người bán");
+
                     tvSellerInfo.setText(
                             "Chưa có thông tin người bán"
                     );
@@ -185,11 +313,11 @@ public class ProductDetailActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<Seller> call, Throwable t) {
+
                 tvSellerInfo.setText(
                         "Không thể tải thông tin người bán"
                 );
             }
         });
     }
-
 }

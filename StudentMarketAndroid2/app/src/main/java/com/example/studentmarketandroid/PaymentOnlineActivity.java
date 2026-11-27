@@ -30,9 +30,12 @@ public class PaymentOnlineActivity extends AppCompatActivity {
     private ApiService apiService;
 
     private int productId;
-    private int addressId;
     private int userId;
     private double total;
+
+    private String recipientName;
+    private String phone;
+    private String addressDetail;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,8 +49,11 @@ public class PaymentOnlineActivity extends AppCompatActivity {
         apiService = RetrofitClient.getApiService();
 
         productId = getIntent().getIntExtra("product_id", -1);
-        addressId = getIntent().getIntExtra("address_id", -1);
         total = getIntent().getDoubleExtra("total", 0);
+
+        recipientName = getIntent().getStringExtra("recipientName");
+        phone = getIntent().getStringExtra("phone");
+        addressDetail = getIntent().getStringExtra("addressDetail");
 
         SharedPreferences preferences =
                 getSharedPreferences("StudentMarket", MODE_PRIVATE);
@@ -64,9 +70,16 @@ public class PaymentOnlineActivity extends AppCompatActivity {
 
     private void createVnpayOrder() {
 
-        if (productId == -1 || addressId == -1) {
+        if (productId == -1
+                || recipientName == null
+                || phone == null
+                || addressDetail == null
+                || recipientName.trim().isEmpty()
+                || phone.trim().isEmpty()
+                || addressDetail.trim().isEmpty()) {
+
             Toast.makeText(this,
-                    "Thiếu thông tin đơn hàng",
+                    "Thiếu thông tin đơn hàng hoặc địa chỉ nhận hàng",
                     Toast.LENGTH_SHORT).show();
             return;
         }
@@ -78,7 +91,9 @@ public class PaymentOnlineActivity extends AppCompatActivity {
 
         request.put("buyerId", userId);
         request.put("productId", productId);
-        request.put("addressId", addressId);
+        request.put("recipientName", recipientName);
+        request.put("phone", phone);
+        request.put("addressDetail", addressDetail);
         request.put("deliveryMethod", "SHIPPING");
         request.put("paymentMethod", "VNPAY");
 
@@ -99,6 +114,7 @@ public class PaymentOnlineActivity extends AppCompatActivity {
                                     : -1;
 
                             if (orderId == -1) {
+
                                 btnPaymentDone.setEnabled(true);
                                 btnPaymentDone.setText("Tôi đã thanh toán");
 
@@ -124,9 +140,20 @@ public class PaymentOnlineActivity extends AppCompatActivity {
                             btnPaymentDone.setEnabled(true);
                             btnPaymentDone.setText("Tôi đã thanh toán");
 
+                            String errorMessage = "Không tạo được đơn hàng. Mã lỗi: "
+                                    + response.code();
+
+                            try {
+                                if (response.errorBody() != null) {
+                                    errorMessage += "\n"
+                                            + response.errorBody().string();
+                                }
+                            } catch (Exception e) {
+                                e.printStackTrace();
+                            }
+
                             Toast.makeText(PaymentOnlineActivity.this,
-                                    "Không tạo được đơn hàng. Mã lỗi: "
-                                            + response.code(),
+                                    errorMessage,
                                     Toast.LENGTH_LONG).show();
                         }
                     }

@@ -2,6 +2,10 @@
 package com.studentmarket.api.controller;
 
 import com.studentmarket.api.service.EmailService;
+import com.google.firebase.FirebaseApp;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseAuthException;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -22,6 +26,7 @@ public class AuthController {
     private final JdbcTemplate jdbcTemplate;
     private final BCryptPasswordEncoder passwordEncoder;
     private final EmailService emailService;
+    private final FirebaseAuth firebaseAuth;
 
     private final SecureRandom random = new SecureRandom();
 
@@ -30,11 +35,13 @@ public class AuthController {
 
     public AuthController(
             JdbcTemplate jdbcTemplate,
-            EmailService emailService) {
+            EmailService emailService,
+            FirebaseApp firebaseApp) {
 
         this.jdbcTemplate = jdbcTemplate;
         this.emailService = emailService;
         this.passwordEncoder = new BCryptPasswordEncoder();
+        this.firebaseAuth = FirebaseAuth.getInstance(firebaseApp);
     }
 
     // ================= ĐĂNG KÝ =================
@@ -100,15 +107,17 @@ public class AuthController {
                 || request.password.isEmpty()) {
 
             result.put("success", false);
-            result.put("message", "Vui lòng nhập email hoặc số điện thoại và mật khẩu.");
+            result.put("message",
+                    "Vui lòng nhập email hoặc số điện thoại và mật khẩu.");
+
             return ResponseEntity.badRequest().body(result);
         }
 
         String account = request.email.trim();
 
         List<Map<String, Object>> users = jdbcTemplate.queryForList(
-                "SELECT id, full_name, email, phone, password_hash FROM users " +
-                        "WHERE LOWER(email) = LOWER(?) OR phone = ?",
+                "SELECT id, full_name, email, phone, password_hash, firebase_uid " +
+                        "FROM users WHERE LOWER(email) = LOWER(?) OR phone = ?",
                 account,
                 account
         );
@@ -128,16 +137,48 @@ public class AuthController {
 
             result.put("success", false);
             result.put("message", "Mật khẩu không chính xác.");
+
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(result);
         }
 
-        result.put("success", true);
-        result.put("message", "Đăng nhập thành công.");
-        result.put("userId", user.get("id"));
-        result.put("fullName", user.get("full_name"));
-        result.put("email", user.get("email"));
+        try {
+            // Tạo UID cố định theo tài khoản Student Market
+            String firebaseUid = "sm_user_" + user.get("id");
 
-        return ResponseEntity.ok(result);
+            // Lưu UID vào SQLite
+            String oldFirebaseUid = (String) user.get("firebase_uid");
+
+            if (!firebaseUid.equals(oldFirebaseUid)) {
+                jdbcTemplate.update(
+                        "UPDATE users SET firebase_uid = ? WHERE id = ?",
+                        firebaseUid,
+                        user.get("id")
+                );
+            }
+
+            // Tạo Firebase Custom Token
+            String firebaseToken =
+                    firebaseAuth.createCustomToken(firebaseUid);
+
+            result.put("success", true);
+            result.put("message", "Đăng nhập thành công.");
+            result.put("userId", user.get("id"));
+            result.put("fullName", user.get("full_name"));
+            result.put("email", user.get("email"));
+            result.put("firebaseToken", firebaseToken);
+
+            return ResponseEntity.ok(result);
+
+        } catch (FirebaseAuthException e) {
+            e.printStackTrace();
+
+            result.put("success", false);
+            result.put("message",
+                    "Không thể xác thực Firebase. Vui lòng thử lại.");
+
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(result);
+        }
     }
 
     // ================= GỬI OTP =================
@@ -183,7 +224,9 @@ public class AuthController {
 
             if (lastCreated.plusSeconds(60).isAfter(LocalDateTime.now())) {
                 result.put("success", false);
-                result.put("message", "Vui lòng đợi 60 giây trước khi gửi lại OTP.");
+                result.put("message",
+                        "Vui lòng đợi 60 giây trước khi gửi lại OTP.");
+
                 return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
                         .body(result);
             }
@@ -217,6 +260,7 @@ public class AuthController {
 
         try {
             emailService.sendOtpEmail(email, otp);
+
         } catch (Exception e) {
             jdbcTemplate.update(
                     "UPDATE password_reset_otps SET is_used = 1 " +
@@ -225,7 +269,9 @@ public class AuthController {
             );
 
             result.put("success", false);
-            result.put("message", "Không thể gửi email OTP. Vui lòng thử lại.");
+            result.put("message",
+                    "Không thể gửi email OTP. Vui lòng thử lại.");
+
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(result);
         }
@@ -249,7 +295,9 @@ public class AuthController {
                 || request.newPassword.length() < 8) {
 
             result.put("success", false);
-            result.put("message", "Thông tin không hợp lệ. Mật khẩu tối thiểu 8 ký tự.");
+            result.put("message",
+                    "Thông tin không hợp lệ. Mật khẩu tối thiểu 8 ký tự.");
+
             return ResponseEntity.badRequest().body(result);
         }
 
@@ -270,7 +318,9 @@ public class AuthController {
 
         if (records.isEmpty()) {
             result.put("success", false);
-            result.put("message", "OTP không tồn tại hoặc đã được sử dụng.");
+            result.put("message",
+                    "OTP không tồn tại hoặc đã được sử dụng.");
+
             return ResponseEntity.badRequest().body(result);
         }
 
@@ -280,7 +330,8 @@ public class AuthController {
         String expiresAt = (String) record.get("expires_at");
 
         Number attemptsNumber = (Number) record.get("attempts");
-        int attempts = attemptsNumber == null ? 0 : attemptsNumber.intValue();
+        int attempts = attemptsNumber == null
+                ? 0 : attemptsNumber.intValue();
 
         if (attempts >= 5) {
             jdbcTemplate.update(
@@ -290,10 +341,12 @@ public class AuthController {
 
             result.put("success", false);
             result.put("message", "Bạn đã nhập sai OTP quá 5 lần.");
+
             return ResponseEntity.badRequest().body(result);
         }
 
-        LocalDateTime expiry = LocalDateTime.parse(expiresAt, formatter);
+        LocalDateTime expiry =
+                LocalDateTime.parse(expiresAt, formatter);
 
         if (LocalDateTime.now().isAfter(expiry)) {
             jdbcTemplate.update(
@@ -302,12 +355,13 @@ public class AuthController {
             );
 
             result.put("success", false);
-            result.put("message", "OTP đã hết hạn. Vui lòng yêu cầu mã mới.");
+            result.put("message",
+                    "OTP đã hết hạn. Vui lòng yêu cầu mã mới.");
+
             return ResponseEntity.badRequest().body(result);
         }
 
         if (!passwordEncoder.matches(request.otp, otpHash)) {
-
             jdbcTemplate.update(
                     "UPDATE password_reset_otps SET attempts = attempts + 1 " +
                             "WHERE id = ?",
@@ -316,11 +370,13 @@ public class AuthController {
 
             result.put("success", false);
             result.put("message", "OTP không chính xác.");
+
             return ResponseEntity.badRequest().body(result);
         }
 
         // Cập nhật mật khẩu mới
-        String newPasswordHash = passwordEncoder.encode(request.newPassword);
+        String newPasswordHash =
+                passwordEncoder.encode(request.newPassword);
 
         int updated = jdbcTemplate.update(
                 "UPDATE users SET password_hash = ? WHERE LOWER(email) = ?",
@@ -331,6 +387,7 @@ public class AuthController {
         if (updated == 0) {
             result.put("success", false);
             result.put("message", "Không tìm thấy tài khoản.");
+
             return ResponseEntity.badRequest().body(result);
         }
 
@@ -360,7 +417,9 @@ public class AuthController {
                 || request.newPassword.length() < 8) {
 
             result.put("success", false);
-            result.put("message", "Thông tin không hợp lệ. Mật khẩu mới tối thiểu 8 ký tự.");
+            result.put("message",
+                    "Thông tin không hợp lệ. Mật khẩu mới tối thiểu 8 ký tự.");
+
             return ResponseEntity.badRequest().body(result);
         }
 
@@ -372,26 +431,33 @@ public class AuthController {
         if (users.isEmpty()) {
             result.put("success", false);
             result.put("message", "Không tìm thấy tài khoản.");
+
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(result);
         }
 
-        String passwordHash = (String) users.get(0).get("password_hash");
+        String passwordHash =
+                (String) users.get(0).get("password_hash");
 
         if (passwordHash == null
-                || !passwordEncoder.matches(request.currentPassword, passwordHash)) {
+                || !passwordEncoder.matches(
+                request.currentPassword, passwordHash)) {
 
             result.put("success", false);
             result.put("message", "Mật khẩu hiện tại không chính xác.");
+
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(result);
         }
 
         if (request.currentPassword.equals(request.newPassword)) {
             result.put("success", false);
-            result.put("message", "Mật khẩu mới phải khác mật khẩu hiện tại.");
+            result.put("message",
+                    "Mật khẩu mới phải khác mật khẩu hiện tại.");
+
             return ResponseEntity.badRequest().body(result);
         }
 
-        String newPasswordHash = passwordEncoder.encode(request.newPassword);
+        String newPasswordHash =
+                passwordEncoder.encode(request.newPassword);
 
         jdbcTemplate.update(
                 "UPDATE users SET password_hash = ? WHERE id = ?",

@@ -8,40 +8,109 @@
 
     <include layout="@layout/include_top_bar1" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Chọn địa chỉ nhận hàng"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:textColor="@color/sm_text"
-        android:layout_marginTop="20dp"
-        android:layout_marginBottom="12dp" />
-
-    <RadioGroup
-        android:id="@+id/rgAddresses"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical" />
-
-    <TextView
-        android:id="@+id/tvNoAddress"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Bạn chưa có địa chỉ nhận hàng."
-        android:textColor="@color/sm_subtext"
-        android:visibility="gone"
-        android:padding="12dp" />
-
-    <View
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Thông tin nhận hàng"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="@color/sm_text"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Vui lòng nhập chính xác thông tin để người bán giao hàng."
+                android:textSize="14sp"
+                android:textColor="@color/sm_subtext"
+                android:layout_marginBottom="16dp" />
+
+            <EditText
+                android:id="@+id/edtRecipientName"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="Họ và tên người nhận"
+                android:inputType="textCapWords"
+                android:padding="12dp"
+                android:backgroundTint="@color/sm_border"
+                android:textColor="@color/sm_text" />
+
+            <EditText
+                android:id="@+id/edtRecipientPhone"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:hint="Số điện thoại"
+                android:inputType="phone"
+                android:padding="12dp"
+                android:backgroundTint="@color/sm_border"
+                android:textColor="@color/sm_text" />
+
+            <EditText
+                android:id="@+id/edtProvince"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:hint="Tỉnh / Thành phố"
+                android:inputType="textCapWords"
+                android:padding="12dp"
+                android:backgroundTint="@color/sm_border"
+                android:textColor="@color/sm_text" />
+
+            <EditText
+                android:id="@+id/edtDistrict"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:hint="Quận / Huyện"
+                android:inputType="textCapWords"
+                android:padding="12dp"
+                android:backgroundTint="@color/sm_border"
+                android:textColor="@color/sm_text" />
+
+            <EditText
+                android:id="@+id/edtWard"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:hint="Phường / Xã"
+                android:inputType="textCapWords"
+                android:padding="12dp"
+                android:backgroundTint="@color/sm_border"
+                android:textColor="@color/sm_text" />
+
+            <EditText
+                android:id="@+id/edtAddressDetail"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_marginTop="12dp"
+                android:hint="Số nhà, tên đường..."
+                android:inputType="textCapSentences|textMultiLine"
+                android:gravity="top"
+                android:padding="12dp"
+                android:backgroundTint="@color/sm_border"
+                android:textColor="@color/sm_text" />
+
+        </LinearLayout>
+    </ScrollView>
 
     <Button
         android:id="@+id/btnContinuePayment"
         android:layout_width="match_parent"
         android:layout_height="52dp"
+        android:layout_marginTop="12dp"
         android:text="Tiếp tục thanh toán"
         android:textColor="@android:color/white"
         android:backgroundTint="@color/sm_primary" />

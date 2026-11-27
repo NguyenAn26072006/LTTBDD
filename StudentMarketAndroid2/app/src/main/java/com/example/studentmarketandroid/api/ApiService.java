@@ -11,6 +11,8 @@ import com.example.studentmarketandroid.model.Category;
 import com.example.studentmarketandroid.model.Seller;
 import com.example.studentmarketandroid.model.Profile;
 import com.example.studentmarketandroid.Order;
+import com.example.studentmarketandroid.model.UpdateProfileRequest;
+import retrofit2.http.Header;
 import com.example.studentmarketandroid.model.Address;
 
 import java.util.List;
@@ -172,4 +174,42 @@ public interface ApiService {
             @Path("id") int productId,
             @Part MultipartBody.Part file
     );
+    // ================= CHAT =================
+
+    @POST("api/chat/conversations/{productId}")
+    Call<Map<String, Object>> createConversation(
+            @Header("Authorization") String authorization,
+            @Path("productId") int productId
+    );
+    // Lấy danh sách thông báo
+    @GET("api/notifications/{userId}")
+    Call<List<Map<String, Object>>> getNotifications(
+            @Path("userId") int userId
+    );
+
+    // Đếm thông báo chưa đọc
+    @GET("api/notifications/{userId}/unread-count")
+    Call<Map<String, Integer>> getUnreadNotificationCount(
+            @Path("userId") int userId
+    );
+
+    // Đánh dấu một thông báo đã đọc
+    @PUT("api/notifications/{userId}/{notificationId}/read")
+    Call<Map<String, Object>> markNotificationAsRead(
+            @Path("userId") int userId,
+            @Path("notificationId") int notificationId
+    );
+
+    // Đánh dấu tất cả đã đọc
+    @PUT("api/notifications/{userId}/read-all")
+    Call<Map<String, Object>> markAllNotificationsAsRead(
+            @Path("userId") int userId
+    );
+    @PUT("api/profile/{userId}")
+    Call<ApiResponse> updateProfile(
+            @Path("userId") int userId,
+            @Body UpdateProfileRequest request
+    );
+
 }
+

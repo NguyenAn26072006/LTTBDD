@@ -56,4 +56,53 @@ public class ProfileController {
 
         return result.get(0);
     }
+
+    @PutMapping("/{userId}")
+    public Map<String, Object> updateProfile(
+            @PathVariable int userId,
+            @RequestBody UpdateProfileRequest request) {
+
+        if (request.fullName == null ||
+                request.fullName.trim().isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Họ tên không được để trống"
+            );
+        }
+
+        String sql = """
+            UPDATE users
+            SET full_name = ?,
+                phone = ?,
+                university = ?
+            WHERE id = ?
+            """;
+
+        int updated = jdbcTemplate.update(
+                sql,
+                request.fullName.trim(),
+                request.phone,
+                request.university,
+                userId
+        );
+
+        if (updated == 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Không tìm thấy tài khoản"
+            );
+        }
+
+        return Map.of(
+                "success", true,
+                "message", "Cập nhật hồ sơ thành công"
+        );
+    }
+
+    public static class UpdateProfileRequest {
+        public String fullName;
+        public String phone;
+        public String university;
+    }
+
 }

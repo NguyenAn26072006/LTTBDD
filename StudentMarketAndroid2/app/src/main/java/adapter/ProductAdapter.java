@@ -87,12 +87,22 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
                         : product.status
         );
 
-        // Hiển thị ảnh sản phẩm
+
+// Hiển thị ảnh sản phẩm
         String imageUrl = product.imageUrl;
 
-        if (imageUrl != null && !imageUrl.isEmpty()) {
+        if (imageUrl != null && !imageUrl.trim().isEmpty()) {
 
-            String fullImageUrl = "http://10.0.2.2:8080" + imageUrl;
+            String fullImageUrl;
+
+            if (imageUrl.startsWith("http://")
+                    || imageUrl.startsWith("https://")) {
+                fullImageUrl = imageUrl;
+            } else {
+                fullImageUrl =
+                        "https://poison-almost-abc-apps.trycloudflare.com"
+                                + (imageUrl.startsWith("/") ? imageUrl : "/" + imageUrl);
+            }
 
             Glide.with(context)
                     .load(fullImageUrl)
@@ -102,10 +112,11 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
                     .into(holder.imgProduct);
 
         } else {
-            holder.imgProduct.setImageResource(
-                    android.R.drawable.ic_menu_gallery
-            );
+            Glide.with(context)
+                    .load(android.R.drawable.ic_menu_gallery)
+                    .into(holder.imgProduct);
         }
+
 
         // Hiển thị trạng thái trái tim
         updateFavoriteIcon(holder, product.id);

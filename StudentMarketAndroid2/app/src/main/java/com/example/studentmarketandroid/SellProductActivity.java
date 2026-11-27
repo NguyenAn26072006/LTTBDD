@@ -50,7 +50,7 @@ public class SellProductActivity extends AppCompatActivity {
     private final List<Category> categoryList = new ArrayList<>();
     private final ArrayList<Uri> selectedImages = new ArrayList<>();
 
-    private ActivityResultLauncher<Intent> imagePickerLauncher;
+    private ActivityResultLauncher<String> imagePickerLauncher;
 
     private int sellerId = -1;
     private boolean isSubmitting = false;
@@ -75,31 +75,16 @@ public class SellProductActivity extends AppCompatActivity {
                 MODE_PRIVATE
         ).getInt("userId", -1);
 
-        imagePickerLauncher =
-                registerForActivityResult(
-                        new ActivityResultContracts.StartActivityForResult(),
-                        result -> {
-
-                            if (result.getResultCode() == RESULT_OK
-                                    && result.getData() != null) {
-
-                                ArrayList<String> images =
-                                        result.getData().getStringArrayListExtra(
-                                                "selectedImages"
-                                        );
-
-                                selectedImages.clear();
-
-                                if (images != null) {
-                                    for (String image : images) {
-                                        selectedImages.add(Uri.parse(image));
-                                    }
-                                }
-
-                                displaySelectedImages();
-                            }
-                        }
-                );
+        imagePickerLauncher = registerForActivityResult(
+                new ActivityResultContracts.GetMultipleContents(),
+                uris -> {
+                    if (uris != null && !uris.isEmpty()) {
+                        selectedImages.clear();
+                        selectedImages.addAll(uris);
+                        displaySelectedImages();
+                    }
+                }
+        );
 
         findViewById(R.id.btnAddImage).setOnClickListener(v ->
                 openImagePicker()
@@ -118,13 +103,10 @@ public class SellProductActivity extends AppCompatActivity {
 
     // MỞ MÀN HÌNH CHỌN ẢNH
     private void openImagePicker() {
+        imagePickerLauncher.launch("image/*");
 
-        Intent intent = new Intent(
-                SellProductActivity.this,
-                ChooseImagesActivity.class
-        );
 
-        imagePickerLauncher.launch(intent);
+
     }
 
     // TẢI DANH MỤC TỪ API
@@ -357,7 +339,7 @@ public class SellProductActivity extends AppCompatActivity {
                             }
 
                             int productId =
-                                    Integer.parseInt(idObject.toString());
+                                    ((Number) idObject).intValue();
 
                             if (selectedImages.isEmpty()) {
                                 finishSuccessfully(status);

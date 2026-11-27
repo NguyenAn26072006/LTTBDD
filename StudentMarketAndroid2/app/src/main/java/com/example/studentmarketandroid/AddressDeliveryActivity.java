@@ -2,164 +2,105 @@
 package com.example.studentmarketandroid;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
-import android.widget.TextView;
+import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.studentmarketandroid.api.ApiService;
-import com.example.studentmarketandroid.api.RetrofitClient;
-import com.example.studentmarketandroid.model.Address;
-
-import java.util.List;
-
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
-
 public class AddressDeliveryActivity extends AppCompatActivity {
 
-    private RadioGroup rgAddresses;
-    private TextView tvNoAddress;
+    private EditText edtRecipientName;
+    private EditText edtRecipientPhone;
+    private EditText edtProvince;
+    private EditText edtDistrict;
+    private EditText edtWard;
+    private EditText edtAddressDetail;
+
     private Button btnContinuePayment;
 
-    private int selectedAddressId = -1;
     private int productId;
-    private int userId;
-
-    private ApiService apiService;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_address_delivery);
 
-        rgAddresses = findViewById(R.id.rgAddresses);
-        tvNoAddress = findViewById(R.id.tvNoAddress);
+        // Ánh xạ các ô nhập liệu
+        edtRecipientName = findViewById(R.id.edtRecipientName);
+        edtRecipientPhone = findViewById(R.id.edtRecipientPhone);
+        edtProvince = findViewById(R.id.edtProvince);
+        edtDistrict = findViewById(R.id.edtDistrict);
+        edtWard = findViewById(R.id.edtWard);
+        edtAddressDetail = findViewById(R.id.edtAddressDetail);
+
         btnContinuePayment = findViewById(R.id.btnContinuePayment);
 
-        apiService = RetrofitClient.getApiService();
-
+        // Nhận mã sản phẩm từ trang trước
         productId = getIntent().getIntExtra("product_id", -1);
 
-        SharedPreferences preferences =
-                getSharedPreferences("StudentMarket", MODE_PRIVATE);
-
-        userId = preferences.getInt("userId", 1);
-
         if (productId == -1) {
-            Toast.makeText(this, "Không tìm thấy sản phẩm",
+            Toast.makeText(this,
+                    "Không tìm thấy sản phẩm",
                     Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
 
-        loadAddresses();
-
-        btnContinuePayment.setOnClickListener(v -> {
-            if (selectedAddressId == -1) {
-                Toast.makeText(this, "Vui lòng chọn địa chỉ nhận hàng",
-                        Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            Intent intent = new Intent(
-                    AddressDeliveryActivity.this,
-                    PaymentActivity.class
-            );
-
-            intent.putExtra("product_id", productId);
-            intent.putExtra("address_id", selectedAddressId);
-            startActivity(intent);
-        });
+        btnContinuePayment.setOnClickListener(v -> continuePayment());
     }
 
-    private void loadAddresses() {
+    private void continuePayment() {
 
-        Toast.makeText(this, "User ID: " + userId,
-                Toast.LENGTH_LONG).show();
+        String recipientName = edtRecipientName.getText().toString().trim();
+        String phone = edtRecipientPhone.getText().toString().trim();
 
-        apiService.getUserAddresses(userId).enqueue(new Callback<List<Address>>() {
+        String province = edtProvince.getText().toString().trim();
+        String district = edtDistrict.getText().toString().trim();
+        String ward = edtWard.getText().toString().trim();
+        String addressDetail = edtAddressDetail.getText().toString().trim();
 
-            @Override
-            public void onResponse(
-                    Call<List<Address>> call,
-                    Response<List<Address>> response) {
+        // Kiểm tra thông tin bắt buộc
+        if (recipientName.isEmpty()
+                || phone.isEmpty()
+                || province.isEmpty()
+                || district.isEmpty()
+                || ward.isEmpty()
+                || addressDetail.isEmpty()) {
 
-                rgAddresses.removeAllViews();
-                selectedAddressId = -1;
+            Toast.makeText(this,
+                    "Vui lòng nhập đầy đủ thông tin nhận hàng",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
 
-                if (response.isSuccessful() && response.body() != null) {
+        // Kiểm tra số điện thoại
+        String phoneNumber = phone.replaceAll("\\D", "");
 
-                    List<Address> addresses = response.body();
+        if (phoneNumber.length() < 9 || phoneNumber.length() > 11) {
+            edtRecipientPhone.setError("Số điện thoại không hợp lệ");
+            edtRecipientPhone.requestFocus();
+            return;
+        }
 
-                    if (addresses.isEmpty()) {
-                        tvNoAddress.setVisibility(View.VISIBLE);
-                        tvNoAddress.setText("Bạn chưa có địa chỉ nhận hàng.");
-                        return;
-                    }
+        // Ghép địa chỉ hoàn chỉnh
+        String fullAddress = addressDetail
+                + ", " + ward
+                + ", " + district
+                + ", " + province;
 
-                    tvNoAddress.setVisibility(View.GONE);
+        // Chuyển sang trang thanh toán
+        Intent intent = new Intent(
+                AddressDeliveryActivity.this,
+                PaymentActivity.class
+        );
 
-                    for (Address address : addresses) {
+        intent.putExtra("product_id", productId);
+        intent.putExtra("recipientName", recipientName);
+        intent.putExtra("phone", phone);
+        intent.putExtra("addressDetail", fullAddress);
 
-                        RadioButton radioButton =
-                                new RadioButton(AddressDeliveryActivity.this);
-
-                        radioButton.setText(
-                                address.recipientName + "\n"
-                                        + address.phone + "\n"
-                                        + address.addressDetail
-                        );
-
-                        radioButton.setTextSize(15);
-                        radioButton.setPadding(12, 20, 12, 20);
-                        radioButton.setId(View.generateViewId());
-
-                        rgAddresses.addView(radioButton);
-
-                        radioButton.setOnClickListener(v ->
-                                selectedAddressId = address.id
-                        );
-
-                        if (selectedAddressId == -1) {
-                            radioButton.setChecked(true);
-                            selectedAddressId = address.id;
-                        }
-                    }
-
-                } else {
-                    tvNoAddress.setVisibility(View.VISIBLE);
-                    tvNoAddress.setText("API lỗi: " + response.code());
-
-                    Toast.makeText(
-                            AddressDeliveryActivity.this,
-                            "Không tải được địa chỉ: " + response.code(),
-                            Toast.LENGTH_LONG
-                    ).show();
-                }
-            }
-
-            @Override
-            public void onFailure(
-                    Call<List<Address>> call,
-                    Throwable t) {
-
-                tvNoAddress.setVisibility(View.VISIBLE);
-                tvNoAddress.setText("Lỗi kết nối: " + t.getMessage());
-
-                Toast.makeText(
-                        AddressDeliveryActivity.this,
-                        "Lỗi kết nối: " + t.getMessage(),
-                        Toast.LENGTH_LONG
-                ).show();
-            }
-        });
+        startActivity(intent);
     }
 }

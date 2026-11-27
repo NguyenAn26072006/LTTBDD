@@ -1,8 +1,12 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/admin_bg">
     <TextView android:layout_width="match_parent" android:layout_height="62dp" android:gravity="center" android:text="Thông báo" android:textColor="@color/admin_text" android:textSize="24sp" android:textStyle="bold"/>
     <EditText android:id="@+id/edtSearchNotification" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginHorizontal="20dp" android:hint="Tìm theo tên hoặc email" android:padding="12dp" android:background="@drawable/admin_input"/>
-    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout
+            android:id="@+id/layoutNotifications"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Hôm nay" android:textColor="@color/admin_text" android:textSize="20sp" android:textStyle="bold"/>
             <include layout="@layout/item_notification"/>
             <include layout="@layout/item_notification"/>
@@ -12,5 +16,5 @@
             <include layout="@layout/item_notification"/>
         </LinearLayout>
     </ScrollView>
-    <include layout="@layout/include_bottom_nav"/>
+
 </LinearLayout>

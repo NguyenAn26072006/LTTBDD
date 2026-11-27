@@ -10,16 +10,25 @@
     </LinearLayout>
     <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#EEEEEE"/>
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:padding="16dp" android:text="Hôm nay, 09:41" android:textColor="@color/admin_muted"/>
-    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-            <include layout="@layout/item_chat_received"/>
-            <include layout="@layout/item_chat_sent"/>
-            <include layout="@layout/item_chat_received"/>
-            <include layout="@layout/item_chat_sent"/>
-            <include layout="@layout/item_chat_received"/>
-            <include layout="@layout/item_chat_sent"/>
+
+    <ScrollView
+        android:id="@+id/scrollChat"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/layoutMessages"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
         </LinearLayout>
+
     </ScrollView>
+
     <LinearLayout android:layout_width="match_parent" android:layout_height="64dp" android:gravity="center_vertical" android:padding="10dp">
         <TextView android:layout_width="38dp" android:layout_height="48dp" android:gravity="center" android:text="＋" android:textSize="25sp"/>
         <EditText android:id="@+id/edtChatMessage" android:layout_width="0dp" android:layout_height="46dp" android:layout_weight="1" android:hint="Nhập tin nhắn..." android:padding="12dp" android:background="@drawable/admin_chat_input"/>

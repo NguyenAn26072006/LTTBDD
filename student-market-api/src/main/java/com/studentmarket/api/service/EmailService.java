@@ -1,4 +1,3 @@
-
 package com.studentmarket.api.service;
 
 import org.springframework.mail.SimpleMailMessage;

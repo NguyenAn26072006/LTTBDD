@@ -3,23 +3,26 @@ package com.example.studentmarketandroid;
 
 import android.os.Bundle;
 import android.widget.Toast;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.content.Intent;
+import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import android.widget.EditText;
-import android.content.Intent;
+
 import adapter.ProductAdapter;
+
 import com.example.studentmarketandroid.api.ApiService;
 import com.example.studentmarketandroid.api.RetrofitClient;
 import com.example.studentmarketandroid.model.Product;
-import android.content.Intent;
-import android.widget.TextView;
 
 import java.util.ArrayList;
 import java.util.List;
-import android.view.View;
+import java.util.Map;
+
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -35,26 +38,63 @@ public class MainActivity extends AppCompatActivity {
     private List<Product> productList;
     private List<Product> featuredList;
 
+    // Số thông báo chưa đọc
+    private TextView tvNotificationBadge;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.home);
-        EditText edtSearch = findViewById(R.id.edtSearch);
 
-        edtSearch.setFocusable(false);
-        edtSearch.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, SearchActivity.class);
+        EditText edtSearch = findViewById(R.id.edtSearch);
+        TextView btnHomeChat = findViewById(R.id.btnHomeChat);
+
+        // Hiển thị số thông báo chưa đọc
+        tvNotificationBadge = findViewById(R.id.tvNotificationBadge);
+
+        // Mở danh sách tin nhắn
+        btnHomeChat.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    ChatListActivity.class
+            );
             startActivity(intent);
         });
 
+        // Mở tìm kiếm
+        edtSearch.setFocusable(false);
+        edtSearch.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    SearchActivity.class
+            );
+            startActivity(intent);
+        });
+
+        // Mở đăng bán
         TextView navSell = findViewById(R.id.navSell);
 
         navSell.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this,
-                    SellProductActivity.class);
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    SellProductActivity.class
+            );
             startActivity(intent);
         });
 
+        // Mở thông báo
+        TextView btnHomeNotification =
+                findViewById(R.id.btnHomeNotification);
+
+        btnHomeNotification.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    NotificationsActivity.class
+            );
+            startActivity(intent);
+        });
+
+        // Thanh điều hướng dưới
         TextView navHome = findViewById(R.id.navHome);
         TextView navCategories = findViewById(R.id.navCategories);
         TextView navFavorites = findViewById(R.id.navFavorites);
@@ -84,13 +124,18 @@ public class MainActivity extends AppCompatActivity {
                     ProfileActivity.class
             ));
         });
+
+        // Danh mục chính
         TextView tvHomeBook = findViewById(R.id.tvHomeBook);
         TextView tvHomeLaptop = findViewById(R.id.tvHomeLaptop);
         TextView tvHomePhone = findViewById(R.id.tvHomePhone);
         TextView tvHomeStudy = findViewById(R.id.tvHomeStudy);
 
         View.OnClickListener openCategories = v -> {
-            Intent intent = new Intent(MainActivity.this, CategoriesActivity.class);
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    CategoriesActivity.class
+            );
             startActivity(intent);
         };
 
@@ -98,6 +143,8 @@ public class MainActivity extends AppCompatActivity {
         tvHomeLaptop.setOnClickListener(openCategories);
         tvHomePhone.setOnClickListener(openCategories);
         tvHomeStudy.setOnClickListener(openCategories);
+
+        // RecyclerView sản phẩm
         recyclerProducts = findViewById(R.id.recyclerProducts);
         recyclerFeatured = findViewById(R.id.recyclerFeatured);
 
@@ -121,6 +168,76 @@ public class MainActivity extends AppCompatActivity {
         loadProducts();
     }
 
+    // Tự cập nhật số thông báo khi quay lại Home
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (tvNotificationBadge != null) {
+            loadUnreadNotificationCount();
+        }
+    }
+
+    // Lấy số lượng thông báo chưa đọc từ API
+    private void loadUnreadNotificationCount() {
+
+        int userId = getSharedPreferences(
+                "StudentMarket",
+                MODE_PRIVATE
+        ).getInt("userId", -1);
+
+        if (userId == -1) {
+            tvNotificationBadge.setVisibility(View.GONE);
+            return;
+        }
+
+        ApiService apiService = RetrofitClient.getApiService();
+
+        apiService.getUnreadNotificationCount(userId).enqueue(
+                new Callback<Map<String, Integer>>() {
+
+                    @Override
+                    public void onResponse(
+                            Call<Map<String, Integer>> call,
+                            Response<Map<String, Integer>> response) {
+
+                        if (response.isSuccessful()
+                                && response.body() != null) {
+
+                            Integer count = response.body().get("unreadCount");
+
+                            if (count != null && count > 0) {
+
+                                tvNotificationBadge.setText(
+                                        count > 99
+                                                ? "99+"
+                                                : String.valueOf(count)
+                                );
+
+                                tvNotificationBadge.setVisibility(
+                                        View.VISIBLE
+                                );
+
+                            } else {
+                                tvNotificationBadge.setVisibility(
+                                        View.GONE
+                                );
+                            }
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(
+                            Call<Map<String, Integer>> call,
+                            Throwable t) {
+
+                        tvNotificationBadge.setVisibility(View.GONE);
+                    }
+                }
+        );
+    }
+
+    // Lấy danh sách sản phẩm
     private void loadProducts() {
 
         ApiService apiService = RetrofitClient.getApiService();
@@ -159,7 +276,10 @@ public class MainActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onFailure(Call<List<Product>> call, Throwable t) {
+            public void onFailure(
+                    Call<List<Product>> call,
+                    Throwable t) {
+
                 t.printStackTrace();
 
                 Toast.makeText(

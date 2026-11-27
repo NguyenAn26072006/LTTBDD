@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "442329254284",
+    "project_id": "studentmarket-c4ead",
+    "storage_bucket": "studentmarket-c4ead.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:442329254284:android:4bdb19aae47c66b0a2eea9",
+        "android_client_info": {
+          "package_name": "com.example.studentmarketandroid"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCEm4NsM1bZ9kWipg8kwqutaozRcw7H0qk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

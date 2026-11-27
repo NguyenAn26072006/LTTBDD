@@ -126,9 +126,7 @@ public class ProfileActivity extends AppCompatActivity {
         Button btnEditProfile = findViewById(R.id.btnEditProfile);
 
         btnEditProfile.setOnClickListener(v ->
-                Toast.makeText(this,
-                        "Chức năng chỉnh sửa hồ sơ sẽ được bổ sung sau",
-                        Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(this, EditProfileActivity.class)));
         // Đơn hàng của tôi
         findViewById(R.id.btnMyOrders).setOnClickListener(v ->
                 startActivity(new Intent(this, MyOrdersActivity.class)));

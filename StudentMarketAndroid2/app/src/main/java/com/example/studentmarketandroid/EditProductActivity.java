@@ -205,11 +205,20 @@ public class EditProductActivity extends AppCompatActivity {
 
         tvEditCurrentStatus.setText(getStatusText(currentStatus));
 
-        Glide.with(this)
-                .load(currentProduct.imageUrl)
-                .placeholder(R.drawable.sm_image_placeholder)
-                .error(R.drawable.sm_image_placeholder)
-                .into(imgEditProduct);
+        String imageUrl = currentProduct.imageUrl;
+
+        if (imageUrl != null && !imageUrl.isEmpty()) {
+            if (imageUrl.startsWith("/")) {
+                imageUrl = "https://poison-almost-abc-apps.trycloudflare.com"
+                        + imageUrl;
+            }
+
+            Glide.with(this)
+                    .load(imageUrl)
+                    .placeholder(R.drawable.sm_image_placeholder)
+                    .error(R.drawable.sm_image_placeholder)
+                    .into(imgEditProduct);
+        }
     }
 
     private void selectCategory(int categoryId) {

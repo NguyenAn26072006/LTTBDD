@@ -38,6 +38,9 @@ public class OrdersController {
         String paymentMethod =
                 String.valueOf(body.get("paymentMethod")).toUpperCase();
 
+        String note = body.get("note") == null
+                ? null : String.valueOf(body.get("note")).trim();
+
         // Kiểm tra phương thức giao hàng
         if (!deliveryMethod.equals("SHIPPING")
                 && !deliveryMethod.equals("MEETUP")) {
@@ -104,26 +107,59 @@ public class OrdersController {
 
         if (deliveryMethod.equals("SHIPPING")) {
 
-            if (body.get("addressId") == null) {
-                throw new ResponseStatusException(
-                        HttpStatus.BAD_REQUEST,
-                        "Vui lòng chọn địa chỉ giao hàng");
-            }
+            // Trường hợp cũ: người dùng chọn địa chỉ đã lưu
+            if (body.get("addressId") != null) {
 
-            addressId = Integer.parseInt(
-                    String.valueOf(body.get("addressId")));
+                addressId = Integer.parseInt(
+                        String.valueOf(body.get("addressId")));
 
-            Integer addressCount = jdbcTemplate.queryForObject(
-                    "SELECT COUNT(*) FROM addresses " +
-                            "WHERE id = ? AND user_id = ?",
-                    Integer.class,
-                    addressId,
-                    buyerId);
+                Integer addressCount = jdbcTemplate.queryForObject(
+                        "SELECT COUNT(*) FROM addresses " +
+                                "WHERE id = ? AND user_id = ?",
+                        Integer.class,
+                        addressId,
+                        buyerId);
 
-            if (addressCount == null || addressCount == 0) {
-                throw new ResponseStatusException(
-                        HttpStatus.BAD_REQUEST,
-                        "Địa chỉ giao hàng không hợp lệ");
+                if (addressCount == null || addressCount == 0) {
+                    throw new ResponseStatusException(
+                            HttpStatus.BAD_REQUEST,
+                            "Địa chỉ giao hàng không hợp lệ");
+                }
+
+            } else {
+                // Trường hợp mới: người dùng tự nhập địa chỉ
+                String recipientName = body.get("recipientName") == null
+                        ? "" : String.valueOf(body.get("recipientName")).trim();
+
+                String phone = body.get("phone") == null
+                        ? "" : String.valueOf(body.get("phone")).trim();
+
+                String addressDetail = body.get("addressDetail") == null
+                        ? "" : String.valueOf(body.get("addressDetail")).trim();
+
+                if (recipientName.isEmpty()
+                        || phone.isEmpty()
+                        || addressDetail.isEmpty()) {
+                    throw new ResponseStatusException(
+                            HttpStatus.BAD_REQUEST,
+                            "Vui lòng nhập đầy đủ thông tin nhận hàng");
+                }
+
+                // Lưu địa chỉ mới vào bảng addresses
+                jdbcTemplate.update(
+                        "INSERT INTO addresses " +
+                                "(user_id, recipient_name, phone, address_detail) " +
+                                "VALUES (?, ?, ?, ?)",
+                        buyerId,
+                        recipientName,
+                        phone,
+                        addressDetail
+                );
+
+                // Lấy ID địa chỉ vừa lưu
+                addressId = jdbcTemplate.queryForObject(
+                        "SELECT last_insert_rowid()",
+                        Integer.class);
             }
 
         } else {
@@ -136,13 +172,8 @@ public class OrdersController {
                         "Vui lòng nhập địa điểm gặp mặt");
             }
 
-            meetupLocation =
-                    String.valueOf(body.get("meetupLocation"));
+            meetupLocation = String.valueOf(body.get("meetupLocation"));
         }
-
-        String note = body.get("note") == null
-                ? null : String.valueOf(body.get("note"));
-
         // Tạm thời phí giao hàng bằng 0
         double shippingFee = 0;
 
