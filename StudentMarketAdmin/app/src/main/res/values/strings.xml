@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">StudentMarketAdmin</string>
+
+    <string-array name="admin_order_sort_options">
+        <item>Mới nhất</item>
+        <item>Cũ nhất</item>
+    </string-array>
+
+</resources>

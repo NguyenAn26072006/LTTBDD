@@ -2,6 +2,8 @@
 package com.example.studentmarketandroid;
 
 import android.content.Intent;
+import android.graphics.Color;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -56,9 +58,20 @@ public class FavoritesActivity extends AppCompatActivity {
         tvFilterAll = findViewById(R.id.tvFilterAll);
         tvFilterAvailable = findViewById(R.id.tvFilterAvailable);
         tvFilterSold = findViewById(R.id.tvFilterSold);
+        // Mở đăng bán
+        TextView navSell = findViewById(R.id.navSell);
 
-        userId = getSharedPreferences("StudentMarket", MODE_PRIVATE)
-                .getInt("userId", 3);
+        navSell.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    FavoritesActivity.this,
+                    SellProductActivity.class
+            );
+            startActivity(intent);
+        });
+        userId = getSharedPreferences(
+                "StudentMarket",
+                MODE_PRIVATE
+        ).getInt("userId", -1);
 
         tvFilterAll.setOnClickListener(v -> selectFilter("ALL"));
         tvFilterAvailable.setOnClickListener(v -> selectFilter("AVAILABLE"));
@@ -70,10 +83,24 @@ public class FavoritesActivity extends AppCompatActivity {
                 startActivity(new Intent(this, MainActivity.class)));
 
         setupBottomNavigation();
+        updateFilterStyle();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
         loadFavorites();
     }
 
+    // Tải danh sách yêu thích
     private void loadFavorites() {
+
+        if (userId == -1) {
+            favorites.clear();
+            updateCounts();
+            displayFavorites();
+            return;
+        }
 
         RetrofitClient.getApiService().getFavorites(userId)
                 .enqueue(new Callback<List<Product>>() {
@@ -83,7 +110,8 @@ public class FavoritesActivity extends AppCompatActivity {
                             Call<List<Product>> call,
                             Response<List<Product>> response) {
 
-                        if (response.isSuccessful() && response.body() != null) {
+                        if (response.isSuccessful()
+                                && response.body() != null) {
 
                             favorites.clear();
                             favorites.addAll(response.body());
@@ -93,42 +121,55 @@ public class FavoritesActivity extends AppCompatActivity {
                             displayFavorites();
 
                         } else {
-                            Toast.makeText(FavoritesActivity.this,
+                            Toast.makeText(
+                                    FavoritesActivity.this,
                                     "Không tải được danh sách yêu thích",
-                                    Toast.LENGTH_SHORT).show();
+                                    Toast.LENGTH_SHORT
+                            ).show();
                         }
                     }
 
                     @Override
                     public void onFailure(
-                            Call<List<Product>> call, Throwable t) {
+                            Call<List<Product>> call,
+                            Throwable t) {
 
-                        Toast.makeText(FavoritesActivity.this,
+                        Toast.makeText(
+                                FavoritesActivity.this,
                                 "Lỗi kết nối: " + t.getMessage(),
-                                Toast.LENGTH_LONG).show();
+                                Toast.LENGTH_LONG
+                        ).show();
                     }
                 });
     }
 
+    // Cập nhật số lượng sản phẩm
     private void updateCounts() {
 
         int available = 0;
         int sold = 0;
+        int reserved = 0;
 
         for (Product product : favorites) {
+
             if ("AVAILABLE".equalsIgnoreCase(product.status)) {
                 available++;
             } else if ("SOLD".equalsIgnoreCase(product.status)) {
                 sold++;
+            } else if ("RESERVED".equalsIgnoreCase(product.status)) {
+                reserved++;
             }
         }
 
         tvFavoriteTitle.setText(
-                "Sản phẩm yêu thích " + favorites.size());
+                "Sản phẩm yêu thích (" + favorites.size() + ")"
+        );
 
         tvFavoriteSummary.setText(
-                "Tổng cộng " + favorites.size()
-                        + " sản phẩm đang theo dõi");
+                available + " còn hàng • "
+                        + reserved + " đang giữ • "
+                        + sold + " đã bán"
+        );
 
         tvFilterAll.setText("Tất cả (" + favorites.size() + ")");
         tvFilterAvailable.setText("Còn hàng (" + available + ")");
@@ -141,36 +182,41 @@ public class FavoritesActivity extends AppCompatActivity {
         displayFavorites();
     }
 
+    // Định dạng bộ lọc
     private void updateFilterStyle() {
 
         tvFilterAll.setBackgroundResource(
                 currentFilter.equals("ALL")
                         ? R.drawable.bg_sm_primary_button
-                        : R.drawable.bg_sm_chip);
+                        : R.drawable.bg_sm_chip
+        );
 
         tvFilterAvailable.setBackgroundResource(
                 currentFilter.equals("AVAILABLE")
                         ? R.drawable.bg_sm_primary_button
-                        : R.drawable.bg_sm_chip);
+                        : R.drawable.bg_sm_chip
+        );
 
         tvFilterSold.setBackgroundResource(
                 currentFilter.equals("SOLD")
                         ? R.drawable.bg_sm_primary_button
-                        : R.drawable.bg_sm_chip);
+                        : R.drawable.bg_sm_chip
+        );
 
-        tvFilterAll.setTextColor(getColor(
-                currentFilter.equals("ALL")
-                        ? android.R.color.white : R.color.sm_text));
+        tvFilterAll.setTextColor(Color.parseColor(
+                currentFilter.equals("ALL") ? "#FFFFFF" : "#333333"
+        ));
 
-        tvFilterAvailable.setTextColor(getColor(
-                currentFilter.equals("AVAILABLE")
-                        ? android.R.color.white : R.color.sm_text));
+        tvFilterAvailable.setTextColor(Color.parseColor(
+                currentFilter.equals("AVAILABLE") ? "#FFFFFF" : "#333333"
+        ));
 
-        tvFilterSold.setTextColor(getColor(
-                currentFilter.equals("SOLD")
-                        ? android.R.color.white : R.color.sm_text));
+        tvFilterSold.setTextColor(Color.parseColor(
+                currentFilter.equals("SOLD") ? "#FFFFFF" : "#333333"
+        ));
     }
 
+    // Hiển thị danh sách sản phẩm
     private void displayFavorites() {
 
         listFavorites.removeAllViews();
@@ -180,7 +226,7 @@ public class FavoritesActivity extends AppCompatActivity {
         for (Product product : favorites) {
 
             String status = product.status == null
-                    ? "" : product.status;
+                    ? "" : product.status.trim();
 
             if (!currentFilter.equals("ALL")
                     && !currentFilter.equalsIgnoreCase(status)) {
@@ -188,75 +234,75 @@ public class FavoritesActivity extends AppCompatActivity {
             }
 
             View item = LayoutInflater.from(this)
-                    .inflate(R.layout.item_favorite_product,
-                            listFavorites, false);
+                    .inflate(
+                            R.layout.item_favorite_product,
+                            listFavorites,
+                            false
+                    );
 
             ImageView img = item.findViewById(R.id.imgFavoriteProduct);
+
             TextView name = item.findViewById(R.id.tvFavoriteName);
             TextView price = item.findViewById(R.id.tvFavoritePrice);
+            TextView statusView = item.findViewById(R.id.tvFavoriteStatus);
             TextView seller = item.findViewById(R.id.tvFavoriteSeller);
             TextView time = item.findViewById(R.id.tvFavoriteTime);
+
             TextView buy = item.findViewById(R.id.btnFavoriteBuy);
             TextView remove = item.findViewById(R.id.btnRemoveFavorite);
 
-            name.setText(product.name);
+            // Tên sản phẩm
+            name.setText(
+                    product.name == null ? "Sản phẩm" : product.name
+            );
 
+            // Giá sản phẩm
             DecimalFormat formatter = new DecimalFormat("#,###");
             price.setText(formatter.format(product.price) + "₫");
 
-            if ("AVAILABLE".equalsIgnoreCase(status)) {
-                price.append(" • Còn hàng");
-            } else if ("SOLD".equalsIgnoreCase(status)) {
-                price.append(" • Đã bán");
-            } else {
-                price.append(" • " + status);
-            }
+            // Tình trạng sản phẩm
+            displayStatus(statusView, status);
 
-            // Hiển thị người bán từ API
-            seller.setText(product.sellerName == null
-                    ? "Người bán"
-                    : "🎓 " + product.sellerName);
+            // Người bán
+            seller.setText(
+                    product.sellerName == null
+                            ? "Người bán"
+                            : "🎓 " + product.sellerName
+            );
 
             if (product.sellerUniversity != null
                     && !product.sellerUniversity.isEmpty()) {
+
                 seller.append(" • " + product.sellerUniversity);
             }
 
-            time.setText(product.favoriteCreatedAt == null
-                    ? "Mã sản phẩm: " + product.id
-                    : "Đã yêu thích: " + product.favoriteCreatedAt);
+            // Thời gian yêu thích
+            time.setText(
+                    product.favoriteCreatedAt == null
+                            ? "Mã sản phẩm: " + product.id
+                            : "Đã yêu thích: " + product.favoriteCreatedAt
+            );
 
-            // Ảnh sản phẩm
-            if (product.imageUrl != null
-                    && !product.imageUrl.isEmpty()) {
-
-                String imageUrl = "http://10.0.2.2:8080"
-                        + product.imageUrl;
-
-                Glide.with(this)
-                        .load(imageUrl)
-                        .placeholder(android.R.drawable.ic_menu_gallery)
-                        .error(android.R.drawable.ic_menu_gallery)
-                        .centerCrop()
-                        .into(img);
-            } else {
-                img.setImageResource(android.R.drawable.ic_menu_gallery);
-            }
+            // Tải ảnh sản phẩm
+            loadProductImage(img, product.imageUrl);
 
             // Mở chi tiết sản phẩm
             item.setOnClickListener(v -> openProduct(product.id));
 
-            // Mua ngay
+            // Nút mua ngay
             if ("AVAILABLE".equalsIgnoreCase(status)) {
+
                 buy.setText("Mua ngay →");
+                buy.setEnabled(true);
+                buy.setAlpha(1f);
+
                 buy.setOnClickListener(v -> openProduct(product.id));
+
             } else {
-                buy.setText("Đã bán");
-                buy.setAlpha(0.6f);
-                buy.setOnClickListener(v ->
-                        Toast.makeText(this,
-                                "Sản phẩm này đã được bán",
-                                Toast.LENGTH_SHORT).show());
+
+                buy.setText("Không khả dụng");
+                buy.setEnabled(false);
+                buy.setAlpha(0.5f);
             }
 
             // Xóa yêu thích
@@ -267,19 +313,121 @@ public class FavoritesActivity extends AppCompatActivity {
         }
 
         layoutEmptyFavorites.setVisibility(
-                displayed == 0 ? View.VISIBLE : View.GONE);
+                displayed == 0 ? View.VISIBLE : View.GONE
+        );
     }
 
+    // Hiển thị trạng thái
+    private void displayStatus(TextView view, String status) {
+
+        if ("AVAILABLE".equalsIgnoreCase(status)) {
+
+            view.setText("● Còn hàng");
+            view.setTextColor(Color.parseColor("#16A34A"));
+
+        } else if ("RESERVED".equalsIgnoreCase(status)) {
+
+            view.setText("● Đang giữ");
+            view.setTextColor(Color.parseColor("#D97706"));
+
+        } else if ("SOLD".equalsIgnoreCase(status)) {
+
+            view.setText("● Đã bán");
+            view.setTextColor(Color.parseColor("#DC2626"));
+
+        } else if ("HIDDEN".equalsIgnoreCase(status)) {
+
+            view.setText("● Đã ẩn");
+            view.setTextColor(Color.parseColor("#777777"));
+
+        } else {
+
+            view.setText("● Không xác định");
+            view.setTextColor(Color.GRAY);
+        }
+    }
+
+    // Ghép đường dẫn ảnh với URL API
+    private String buildImageUrl(String imageUrl) {
+
+        if (imageUrl == null || imageUrl.trim().isEmpty()) {
+            return null;
+        }
+
+        imageUrl = imageUrl.trim();
+
+        String baseUrl = RetrofitClient.getBaseUrl();
+
+        // Nếu ảnh đã có URL đầy đủ
+        if (imageUrl.startsWith("http://")
+                || imageUrl.startsWith("https://")) {
+
+            Uri imageUri = Uri.parse(imageUrl);
+            String host = imageUri.getHost();
+
+            // Chuyển URL localhost cũ sang Cloudflare
+            if ("localhost".equalsIgnoreCase(host)
+                    || "127.0.0.1".equalsIgnoreCase(host)
+                    || "10.0.2.2".equalsIgnoreCase(host)
+                    || (host != null && host.endsWith(".trycloudflare.com"))) {
+
+                String path = imageUri.getEncodedPath();
+
+                String result = baseUrl
+                        + (path == null ? "" :
+                        (path.startsWith("/") ? path.substring(1) : path));
+
+                if (imageUri.getEncodedQuery() != null) {
+                    result += "?" + imageUri.getEncodedQuery();
+                }
+
+                return result;
+            }
+
+            return imageUrl;
+        }
+
+        // Nếu ảnh chỉ có đường dẫn tương đối
+        if (imageUrl.startsWith("/")) {
+            imageUrl = imageUrl.substring(1);
+        }
+
+        return baseUrl + imageUrl;
+    }
+
+    // Tải ảnh bằng Glide
+    private void loadProductImage(ImageView imageView, String imageUrl) {
+
+        String url = buildImageUrl(imageUrl);
+
+        if (url == null) {
+            imageView.setImageResource(
+                    android.R.drawable.ic_menu_gallery
+            );
+            return;
+        }
+
+        Glide.with(this)
+                .load(url)
+                .placeholder(android.R.drawable.ic_menu_gallery)
+                .error(android.R.drawable.ic_menu_gallery)
+                .centerCrop()
+                .into(imageView);
+    }
+
+    // Mở chi tiết sản phẩm
     private void openProduct(int productId) {
 
         Intent intent = new Intent(
                 FavoritesActivity.this,
-                ProductDetailActivity.class);
+                ProductDetailActivity.class
+        );
 
         intent.putExtra("product_id", productId);
         startActivity(intent);
     }
 
+    // Xóa sản phẩm khỏi yêu thích
     private void removeFavorite(int productId) {
 
         RetrofitClient.getApiService()
@@ -293,16 +441,21 @@ public class FavoritesActivity extends AppCompatActivity {
 
                         if (response.isSuccessful()) {
 
-                            Toast.makeText(FavoritesActivity.this,
+                            Toast.makeText(
+                                    FavoritesActivity.this,
                                     "Đã xóa khỏi yêu thích",
-                                    Toast.LENGTH_SHORT).show();
+                                    Toast.LENGTH_SHORT
+                            ).show();
 
                             loadFavorites();
 
                         } else {
-                            Toast.makeText(FavoritesActivity.this,
+
+                            Toast.makeText(
+                                    FavoritesActivity.this,
                                     "Không thể xóa sản phẩm",
-                                    Toast.LENGTH_SHORT).show();
+                                    Toast.LENGTH_SHORT
+                            ).show();
                         }
                     }
 
@@ -311,13 +464,16 @@ public class FavoritesActivity extends AppCompatActivity {
                             Call<Map<String, Object>> call,
                             Throwable t) {
 
-                        Toast.makeText(FavoritesActivity.this,
+                        Toast.makeText(
+                                FavoritesActivity.this,
                                 "Lỗi kết nối",
-                                Toast.LENGTH_SHORT).show();
+                                Toast.LENGTH_SHORT
+                        ).show();
                     }
                 });
     }
 
+    // Thanh điều hướng dưới
     private void setupBottomNavigation() {
 
         TextView navHome = findViewById(R.id.navHome);
@@ -335,13 +491,5 @@ public class FavoritesActivity extends AppCompatActivity {
 
         navAccount.setOnClickListener(v ->
                 startActivity(new Intent(this, ProfileActivity.class)));
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if (listFavorites != null) {
-            loadFavorites();
-        }
     }
 }

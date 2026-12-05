@@ -69,4 +69,25 @@ public class NotificationService {
 
         return jdbcTemplate.update(sql, userId);
     }
+    // Tạo thông báo mới
+    public int createNotification(
+            int userId,
+            String title,
+            String content,
+            String type
+    ) {
+        String sql = """
+            INSERT INTO notifications
+            (user_id, title, content, type, is_read)
+            VALUES (?, ?, ?, ?, 0)
+            """;
+
+        return jdbcTemplate.update(
+                sql,
+                userId,
+                title,
+                content,
+                type
+        );
+    }
 }

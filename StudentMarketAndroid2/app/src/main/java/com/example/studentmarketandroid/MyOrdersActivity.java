@@ -3,8 +3,10 @@ package com.example.studentmarketandroid;
 
 import android.os.Bundle;
 import android.widget.RadioGroup;
+import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -18,7 +20,8 @@ import retrofit2.Response;
 
 import com.example.studentmarketandroid.api.ApiService;
 import com.example.studentmarketandroid.api.RetrofitClient;
-import  adapter.OrderAdapter;
+
+import adapter.OrderAdapter;
 
 public class MyOrdersActivity extends AppCompatActivity {
 
@@ -29,22 +32,33 @@ public class MyOrdersActivity extends AppCompatActivity {
     List<Order> orderList;
     OrderAdapter orderAdapter;
 
+    private int buyerId = -1;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_my_orders);
 
+        // Nút quay lại
+        TextView btnBack = findViewById(R.id.btnBack);
+        btnBack.setOnClickListener(v -> finish());
+
+        // Tiêu đề trang
+        TextView tvScreenTitle = findViewById(R.id.tvScreenTitle);
+        tvScreenTitle.setText("Đơn hàng của tôi");
+
         rvMyOrders = findViewById(R.id.rvMyOrders);
         rgOrderFilter = findViewById(R.id.rgOrderFilter);
 
         rvMyOrders.setLayoutManager(
-                new LinearLayoutManager(this));
+                new LinearLayoutManager(this)
+        );
 
         apiService = RetrofitClient.getApiService();
 
-        int buyerId = getSharedPreferences(
-                "StudentMarket", MODE_PRIVATE)
-                .getInt("userId", -1);
+        buyerId = getSharedPreferences(
+                "StudentMarket", MODE_PRIVATE
+        ).getInt("userId", -1);
 
         if (buyerId == -1) {
             Toast.makeText(this,
@@ -64,7 +78,8 @@ public class MyOrdersActivity extends AppCompatActivity {
                     if (orderList != null) {
                         filterOrders(checkedId);
                     }
-                });
+                }
+        );
     }
 
     private void loadOrders(int buyerId) {
@@ -74,8 +89,9 @@ public class MyOrdersActivity extends AppCompatActivity {
 
                     @Override
                     public void onResponse(
-                            Call<List<Order>> call,
-                            Response<List<Order>> response) {
+                            @NonNull Call<List<Order>> call,
+                            @NonNull Response<List<Order>> response
+                    ) {
 
                         if (response.isSuccessful()
                                 && response.body() != null) {
@@ -86,33 +102,37 @@ public class MyOrdersActivity extends AppCompatActivity {
                                 Toast.makeText(
                                         MyOrdersActivity.this,
                                         "Bạn chưa có đơn hàng nào",
-                                        Toast.LENGTH_SHORT).show();
+                                        Toast.LENGTH_SHORT
+                                ).show();
                             }
 
                             filterOrders(
-                                    rgOrderFilter.getCheckedRadioButtonId());
+                                    rgOrderFilter.getCheckedRadioButtonId()
+                            );
 
                         } else {
                             Toast.makeText(
                                     MyOrdersActivity.this,
                                     "Không tải được đơn hàng",
-                                    Toast.LENGTH_SHORT).show();
+                                    Toast.LENGTH_SHORT
+                            ).show();
                         }
                     }
 
                     @Override
                     public void onFailure(
-                            Call<List<Order>> call,
-                            Throwable t) {
+                            @NonNull Call<List<Order>> call,
+                            @NonNull Throwable t
+                    ) {
 
                         Toast.makeText(
                                 MyOrdersActivity.this,
                                 "Lỗi kết nối: " + t.getMessage(),
-                                Toast.LENGTH_LONG).show();
+                                Toast.LENGTH_LONG
+                        ).show();
                     }
                 });
     }
-
 
     private void filterOrders(int checkedId) {
 
@@ -121,19 +141,27 @@ public class MyOrdersActivity extends AppCompatActivity {
         for (Order order : orderList) {
 
             if (checkedId == R.id.rbAllOrders) {
+
                 filteredOrders.add(order);
 
             } else if (checkedId == R.id.rbPendingOrders
                     && "PENDING".equals(order.orderStatus)) {
+
                 filteredOrders.add(order);
 
             } else if (checkedId == R.id.rbShippingOrders
-                    && ("SHIPPING".equals(order.orderStatus)
-                    || "PREPARING".equals(order.orderStatus))) {
+                    && (
+                    "CONFIRMED".equals(order.orderStatus)
+                            || "PREPARING".equals(order.orderStatus)
+                            || "SHIPPING".equals(order.orderStatus)
+                            || "READY_FOR_PICKUP".equals(order.orderStatus)
+            )) {
+
                 filteredOrders.add(order);
 
             } else if (checkedId == R.id.rbDeliveredOrders
                     && "COMPLETED".equals(order.orderStatus)) {
+
                 filteredOrders.add(order);
             }
         }
@@ -141,5 +169,4 @@ public class MyOrdersActivity extends AppCompatActivity {
         orderAdapter = new OrderAdapter(filteredOrders);
         rvMyOrders.setAdapter(orderAdapter);
     }
-
 }

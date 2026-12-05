@@ -42,4 +42,14 @@ public class Order {
 
     @SerializedName("created_at")
     public String createdAt;
+
+    @SerializedName(value = "image_url", alternate = {
+            "product_image",
+            "imageUrl",
+            "productImage",
+            "image",
+            "product_imageUrl",
+            "img"
+    })
+    public String imageUrl;
 }

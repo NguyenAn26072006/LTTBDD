@@ -87,6 +87,16 @@
             android:layout_weight="1"
             android:text="Xóa" />
 
+        <Button
+            android:id="@+id/btnOrderAction"
+            style="@style/SMButtonSmallOutline"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginTop="8dp"
+            android:text="Xác nhận đơn hàng"
+            android:visibility="gone" />
+
+
     </LinearLayout>
 
 </LinearLayout>

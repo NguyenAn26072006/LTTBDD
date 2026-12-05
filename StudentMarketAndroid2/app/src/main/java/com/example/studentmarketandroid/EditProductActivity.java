@@ -208,10 +208,7 @@ public class EditProductActivity extends AppCompatActivity {
         String imageUrl = currentProduct.imageUrl;
 
         if (imageUrl != null && !imageUrl.isEmpty()) {
-            if (imageUrl.startsWith("/")) {
-                imageUrl = "https://poison-almost-abc-apps.trycloudflare.com"
-                        + imageUrl;
-            }
+            imageUrl = buildImageUrl(imageUrl);
 
             Glide.with(this)
                     .load(imageUrl)
@@ -219,6 +216,33 @@ public class EditProductActivity extends AppCompatActivity {
                     .error(R.drawable.sm_image_placeholder)
                     .into(imgEditProduct);
         }
+    }
+
+    private String buildImageUrl(String originalUrl) {
+        if (originalUrl == null || originalUrl.trim().isEmpty()) {
+            return null;
+        }
+        String trimmedUrl = originalUrl.trim();
+        String baseUrl = RetrofitClient.getBaseUrl();
+        if (trimmedUrl.startsWith("http://") || trimmedUrl.startsWith("https://")) {
+            android.net.Uri imageUri = android.net.Uri.parse(trimmedUrl);
+            String host = imageUri.getHost();
+            if ("localhost".equalsIgnoreCase(host)
+                    || "127.0.0.1".equalsIgnoreCase(host)
+                    || "10.0.2.2".equalsIgnoreCase(host)
+                    || (host != null && host.endsWith(".trycloudflare.com"))) {
+                String path = imageUri.getEncodedPath();
+                String resolvedPath = path == null ? "" : (path.startsWith("/") ? path.substring(1) : path);
+                String resultUrl = baseUrl + resolvedPath;
+                if (imageUri.getEncodedQuery() != null) {
+                    resultUrl += "?" + imageUri.getEncodedQuery();
+                }
+                return resultUrl;
+            }
+            return trimmedUrl;
+        }
+        String cleanPath = trimmedUrl.startsWith("/") ? trimmedUrl.substring(1) : trimmedUrl;
+        return baseUrl + cleanPath;
     }
 
     private void selectCategory(int categoryId) {

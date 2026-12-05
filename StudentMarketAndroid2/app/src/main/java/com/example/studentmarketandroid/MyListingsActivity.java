@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -13,7 +14,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import  adapter.MyListingsAdapter;
+import adapter.MyListingsAdapter;
+
 import com.example.studentmarketandroid.api.RetrofitClient;
 import com.example.studentmarketandroid.model.Product;
 
@@ -49,6 +51,14 @@ public class MyListingsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_my_listings);
 
+        // Nút quay lại
+        ImageButton btnBack = findViewById(R.id.btnBack);
+        btnBack.setOnClickListener(v -> finish());
+
+        // Tiêu đề trang
+        TextView tvScreenTitle = findViewById(R.id.tvScreenTitle);
+        tvScreenTitle.setText("Sản phẩm đã đăng bán");
+
         SharedPreferences preferences =
                 getSharedPreferences("StudentMarket", MODE_PRIVATE);
 
@@ -73,8 +83,6 @@ public class MyListingsActivity extends AppCompatActivity {
             );
             startActivity(intent);
         });
-
-        loadMyListings();
     }
 
     private void initViews() {
@@ -125,6 +133,7 @@ public class MyListingsActivity extends AppCompatActivity {
         });
     }
 
+    // Tải danh sách sản phẩm của người bán
     private void loadMyListings() {
         RetrofitClient.getApiService()
                 .getSellerProducts(sellerId)
@@ -135,7 +144,9 @@ public class MyListingsActivity extends AppCompatActivity {
                             @NonNull Call<List<Product>> call,
                             @NonNull Response<List<Product>> response
                     ) {
-                        if (response.isSuccessful() && response.body() != null) {
+                        if (response.isSuccessful()
+                                && response.body() != null) {
+
                             allProducts.clear();
                             allProducts.addAll(response.body());
 
@@ -160,6 +171,46 @@ public class MyListingsActivity extends AppCompatActivity {
                         Toast.makeText(
                                 MyListingsActivity.this,
                                 "Lỗi kết nối: " + t.getMessage(),
+                                Toast.LENGTH_LONG
+                        ).show();
+                    }
+                });
+    }
+
+    // Tải danh sách đơn hàng của người bán
+    private void loadSellerOrders() {
+        RetrofitClient.getApiService()
+                .getSellerOrders(sellerId)
+                .enqueue(new Callback<List<Order>>() {
+
+                    @Override
+                    public void onResponse(
+                            @NonNull Call<List<Order>> call,
+                            @NonNull Response<List<Order>> response
+                    ) {
+                        if (response.isSuccessful()
+                                && response.body() != null) {
+
+                            adapter.setOrders(response.body());
+
+                        } else {
+                            Toast.makeText(
+                                    MyListingsActivity.this,
+                                    "Không tải được đơn hàng. Mã lỗi: "
+                                            + response.code(),
+                                    Toast.LENGTH_LONG
+                            ).show();
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(
+                            @NonNull Call<List<Order>> call,
+                            @NonNull Throwable t
+                    ) {
+                        Toast.makeText(
+                                MyListingsActivity.this,
+                                "Lỗi tải đơn hàng: " + t.getMessage(),
                                 Toast.LENGTH_LONG
                         ).show();
                     }
@@ -215,7 +266,6 @@ public class MyListingsActivity extends AppCompatActivity {
         updateFilterButtonStyles();
     }
 
-
     private void updateFilterButtonStyles() {
         btnFilterAll.setBackgroundResource(
                 currentFilter.equals("ALL")
@@ -242,9 +292,9 @@ public class MyListingsActivity extends AppCompatActivity {
         );
     }
 
-
     private void openEditScreen(Product product) {
         Intent intent = new Intent();
+
         intent.setClassName(
                 this,
                 "com.example.studentmarketandroid.EditProductActivity"
@@ -312,6 +362,7 @@ public class MyListingsActivity extends AppCompatActivity {
 
         if (rvMyListings != null && sellerId != -1) {
             loadMyListings();
+            loadSellerOrders();
         }
     }
 }

@@ -31,7 +31,6 @@
         <item name="android:paddingEnd">10dp</item>
         <item name="android:textSize">11sp</item>
         <item name="android:textColor">@color/admin_text</item>
-        <item name="android:background">@drawable/admin_chip</item>
     </style>
     <style name="AdminAction">
         <item name="android:layout_width">0dp</item>

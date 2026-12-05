@@ -1,6 +1,8 @@
 
 package com.studentmarket.api.controller;
 
+import com.studentmarket.api.service.NotificationService;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,9 +17,14 @@ import java.util.Map;
 public class OrdersController {
 
     private final JdbcTemplate jdbcTemplate;
+    private final NotificationService notificationService;
 
-    public OrdersController(JdbcTemplate jdbcTemplate) {
+    public OrdersController(
+            JdbcTemplate jdbcTemplate,
+            NotificationService notificationService) {
+
         this.jdbcTemplate = jdbcTemplate;
+        this.notificationService = notificationService;
     }
 
     // API tạo đơn hàng
@@ -41,7 +48,6 @@ public class OrdersController {
         String note = body.get("note") == null
                 ? null : String.valueOf(body.get("note")).trim();
 
-        // Kiểm tra phương thức giao hàng
         if (!deliveryMethod.equals("SHIPPING")
                 && !deliveryMethod.equals("MEETUP")) {
             throw new ResponseStatusException(
@@ -49,7 +55,6 @@ public class OrdersController {
                     "Phương thức giao hàng không hợp lệ");
         }
 
-        // Kiểm tra phương thức thanh toán
         if (!paymentMethod.equals("COD")
                 && !paymentMethod.equals("VNPAY")) {
             throw new ResponseStatusException(
@@ -57,7 +62,6 @@ public class OrdersController {
                     "Phương thức thanh toán không hợp lệ");
         }
 
-        // Kiểm tra người mua
         Integer userCount = jdbcTemplate.queryForObject(
                 "SELECT COUNT(*) FROM users WHERE id = ?",
                 Integer.class,
@@ -69,7 +73,6 @@ public class OrdersController {
                     "Không tìm thấy người mua");
         }
 
-        // Lấy thông tin sản phẩm
         List<Map<String, Object>> products =
                 jdbcTemplate.queryForList(
                         "SELECT id, seller_id, name, price, status " +
@@ -101,13 +104,11 @@ public class OrdersController {
                     "Bạn không thể tự mua sản phẩm của mình");
         }
 
-        // Kiểm tra địa chỉ giao hàng
         Integer addressId = null;
         String meetupLocation = null;
 
         if (deliveryMethod.equals("SHIPPING")) {
 
-            // Trường hợp cũ: người dùng chọn địa chỉ đã lưu
             if (body.get("addressId") != null) {
 
                 addressId = Integer.parseInt(
@@ -127,7 +128,7 @@ public class OrdersController {
                 }
 
             } else {
-                // Trường hợp mới: người dùng tự nhập địa chỉ
+
                 String recipientName = body.get("recipientName") == null
                         ? "" : String.valueOf(body.get("recipientName")).trim();
 
@@ -145,7 +146,6 @@ public class OrdersController {
                             "Vui lòng nhập đầy đủ thông tin nhận hàng");
                 }
 
-                // Lưu địa chỉ mới vào bảng addresses
                 jdbcTemplate.update(
                         "INSERT INTO addresses " +
                                 "(user_id, recipient_name, phone, address_detail) " +
@@ -156,7 +156,6 @@ public class OrdersController {
                         addressDetail
                 );
 
-                // Lấy ID địa chỉ vừa lưu
                 addressId = jdbcTemplate.queryForObject(
                         "SELECT last_insert_rowid()",
                         Integer.class);
@@ -174,12 +173,10 @@ public class OrdersController {
 
             meetupLocation = String.valueOf(body.get("meetupLocation"));
         }
-        // Tạm thời phí giao hàng bằng 0
-        double shippingFee = 0;
 
+        double shippingFee = 0;
         double totalAmount = price + shippingFee;
 
-        // Tạo đơn hàng
         jdbcTemplate.update(
                 "INSERT INTO orders " +
                         "(buyer_id, seller_id, delivery_address_id, " +
@@ -197,12 +194,10 @@ public class OrdersController {
                 note
         );
 
-        // Lấy mã đơn hàng vừa tạo
         Integer orderId = jdbcTemplate.queryForObject(
                 "SELECT last_insert_rowid()",
                 Integer.class);
 
-        // Lưu chi tiết đơn hàng
         jdbcTemplate.update(
                 "INSERT INTO order_items " +
                         "(order_id, product_id, product_name, unit_price, quantity) " +
@@ -214,7 +209,6 @@ public class OrdersController {
                 1
         );
 
-        // Tạo thông tin thanh toán
         jdbcTemplate.update(
                 "INSERT INTO payments " +
                         "(order_id, method, amount, payment_status) " +
@@ -225,10 +219,18 @@ public class OrdersController {
                 "UNPAID"
         );
 
-        // Đánh dấu sản phẩm đang được giữ
         jdbcTemplate.update(
                 "UPDATE products SET status = 'RESERVED' WHERE id = ?",
                 productId
+        );
+
+        // Thông báo cho người bán khi có đơn hàng mới
+        notificationService.createNotification(
+                sellerId,
+                "Bạn có đơn hàng mới",
+                "Bạn vừa nhận được đơn hàng #" + orderId
+                        + " cho sản phẩm " + productName,
+                "ORDER:" + orderId
         );
 
         return Map.of(
@@ -349,13 +351,11 @@ public class OrdersController {
         String newStatus = String.valueOf(
                 body.get("status")).toUpperCase();
 
-        // Kiểm tra trạng thái hợp lệ
         List<String> validStatuses = List.of(
                 "CONFIRMED",
                 "PREPARING",
                 "SHIPPING",
                 "READY_FOR_PICKUP",
-                "COMPLETED",
                 "CANCELLED"
         );
 
@@ -365,7 +365,6 @@ public class OrdersController {
                     "Trạng thái đơn hàng không hợp lệ");
         }
 
-        // Lấy thông tin đơn hàng
         List<Map<String, Object>> orders =
                 jdbcTemplate.queryForList(
                         "SELECT * FROM orders WHERE id = ? AND seller_id = ?",
@@ -387,7 +386,6 @@ public class OrdersController {
         String deliveryMethod =
                 String.valueOf(order.get("delivery_method"));
 
-        // Kiểm tra quy trình chuyển trạng thái
         boolean validTransition = false;
 
         if (currentStatus.equals("PENDING")
@@ -413,12 +411,6 @@ public class OrdersController {
             }
         }
 
-        if ((currentStatus.equals("SHIPPING")
-                || currentStatus.equals("READY_FOR_PICKUP"))
-                && newStatus.equals("COMPLETED")) {
-            validTransition = true;
-        }
-
         if (!validTransition) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
@@ -426,14 +418,13 @@ public class OrdersController {
                             + " sang " + newStatus);
         }
 
-        // Cập nhật trạng thái đơn hàng
         jdbcTemplate.update(
                 "UPDATE orders SET order_status = ? WHERE id = ?",
                 newStatus,
                 orderId
         );
 
-        // Nếu đơn bị hủy, trả sản phẩm về trạng thái AVAILABLE
+        // Nếu người bán hủy đơn, trả sản phẩm về AVAILABLE
         if (newStatus.equals("CANCELLED")) {
 
             jdbcTemplate.update(
@@ -445,17 +436,56 @@ public class OrdersController {
             );
         }
 
-        // Nếu đơn hoàn thành, chuyển sản phẩm thành SOLD
-        if (newStatus.equals("COMPLETED")) {
+        // Gửi thông báo cho người mua
+        int buyerId = ((Number) order.get("buyer_id")).intValue();
 
-            jdbcTemplate.update(
-                    "UPDATE products SET status = 'SOLD' " +
-                            "WHERE id IN (" +
-                            "SELECT product_id FROM order_items WHERE order_id = ?" +
-                            ")",
-                    orderId
-            );
+        String notificationTitle;
+        String notificationContent;
+
+        switch (newStatus) {
+            case "CONFIRMED":
+                notificationTitle = "Đơn hàng đã được xác nhận";
+                notificationContent =
+                        "Người bán đã xác nhận đơn hàng #" + orderId;
+                break;
+
+            case "PREPARING":
+                notificationTitle = "Đơn hàng đang được chuẩn bị";
+                notificationContent =
+                        "Người bán đang chuẩn bị đơn hàng #" + orderId;
+                break;
+
+            case "SHIPPING":
+                notificationTitle = "Đơn hàng đang được giao";
+                notificationContent =
+                        "Đơn hàng #" + orderId + " đang trên đường giao đến bạn";
+                break;
+
+            case "READY_FOR_PICKUP":
+                notificationTitle = "Sản phẩm đã sẵn sàng";
+                notificationContent =
+                        "Bạn có thể đến nhận sản phẩm của đơn hàng #" + orderId;
+                break;
+
+            case "CANCELLED":
+                notificationTitle = "Đơn hàng đã bị hủy";
+                notificationContent =
+                        "Người bán đã hủy đơn hàng #" + orderId;
+                break;
+
+            default:
+                notificationTitle = "Cập nhật đơn hàng";
+                notificationContent =
+                        "Đơn hàng #" + orderId + " đã được cập nhật";
+                break;
         }
+
+        notificationService.createNotification(
+                buyerId,
+                notificationTitle,
+                notificationContent,
+                "ORDER:" + orderId
+        );
 
         return Map.of(
                 "success", true,
@@ -466,12 +496,18 @@ public class OrdersController {
         );
     }
 
-    // Người mua hủy đơn hàng khi đơn còn PENDING
-    @PutMapping("/{orderId}/cancel")
+    // Người mua xác nhận đã nhận hàng
+    @PutMapping("/{orderId}/received")
     @Transactional
-    public Map<String, Object> cancelOrder(
+    public Map<String, Object> confirmOrderReceived(
             @PathVariable int orderId,
             @RequestBody Map<String, Object> body) {
+
+        if (body.get("buyerId") == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Thiếu thông tin người mua");
+        }
 
         int buyerId = Integer.parseInt(
                 String.valueOf(body.get("buyerId")));
@@ -486,23 +522,121 @@ public class OrdersController {
         if (orders.isEmpty()) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
-                    "Không tìm thấy đơn hàng");
+                    "Không tìm thấy đơn hàng hoặc bạn không phải người mua");
         }
 
         String currentStatus =
                 String.valueOf(orders.get(0).get("order_status"));
 
-        if (!currentStatus.equals("PENDING")) {
+        if (!currentStatus.equals("SHIPPING")
+                && !currentStatus.equals("READY_FOR_PICKUP")) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "Chỉ có thể hủy đơn hàng đang chờ xác nhận");
+                    "Đơn hàng chưa ở trạng thái có thể xác nhận nhận hàng");
+        }
+
+        int updated = jdbcTemplate.update(
+                "UPDATE orders SET order_status = 'COMPLETED' " +
+                        "WHERE id = ? AND buyer_id = ? " +
+                        "AND order_status IN ('SHIPPING', 'READY_FOR_PICKUP')",
+                orderId,
+                buyerId
+        );
+
+        if (updated == 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Trạng thái đơn hàng đã thay đổi");
         }
 
         jdbcTemplate.update(
-                "UPDATE orders SET order_status = 'CANCELLED' WHERE id = ?",
+                "UPDATE products SET status = 'SOLD' " +
+                        "WHERE id IN (" +
+                        "SELECT product_id FROM order_items WHERE order_id = ?" +
+                        ")",
                 orderId
         );
 
+        // Thông báo cho người bán
+        int sellerId = ((Number) orders.get(0).get("seller_id")).intValue();
+
+        notificationService.createNotification(
+                sellerId,
+                "Đơn hàng đã hoàn thành",
+                "Người mua đã xác nhận nhận hàng cho đơn hàng #" + orderId,
+                "ORDER:" + orderId
+        );
+
+        return Map.of(
+                "success", true,
+                "message", "Xác nhận đã nhận hàng thành công",
+                "orderId", orderId,
+                "orderStatus", "COMPLETED"
+        );
+    }
+
+    // Người mua hủy đơn hàng
+    @PutMapping("/{orderId}/cancel")
+    @Transactional
+    public Map<String, Object> cancelOrder(
+            @PathVariable int orderId,
+            @RequestBody Map<String, Object> body) {
+
+        if (body.get("buyerId") == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Thiếu thông tin người mua");
+        }
+
+        int buyerId = Integer.parseInt(
+                String.valueOf(body.get("buyerId")));
+
+        List<Map<String, Object>> orders =
+                jdbcTemplate.queryForList(
+                        "SELECT * FROM orders WHERE id = ? AND buyer_id = ?",
+                        orderId,
+                        buyerId
+                );
+
+        if (orders.isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Không tìm thấy đơn hàng hoặc bạn không phải người mua");
+        }
+
+        Map<String, Object> order = orders.get(0);
+
+        String currentStatus =
+                String.valueOf(order.get("order_status"));
+
+        // Người mua được hủy khi đơn còn ở 3 trạng thái này
+        List<String> cancellableStatuses = List.of(
+                "PENDING",
+                "CONFIRMED",
+                "PREPARING"
+        );
+
+        if (!cancellableStatuses.contains(currentStatus)) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Không thể hủy đơn hàng ở trạng thái " + currentStatus);
+        }
+
+        int updated = jdbcTemplate.update(
+                "UPDATE orders SET order_status = 'CANCELLED' " +
+                        "WHERE id = ? AND buyer_id = ? " +
+                        "AND order_status IN ('PENDING', 'CONFIRMED', 'PREPARING')",
+                orderId,
+                buyerId
+        );
+
+        if (updated == 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Đơn hàng đã thay đổi trạng thái, không thể hủy");
+        }
+
+        // Trả sản phẩm về trạng thái AVAILABLE
         jdbcTemplate.update(
                 "UPDATE products SET status = 'AVAILABLE' " +
                         "WHERE id IN (" +
@@ -511,12 +645,22 @@ public class OrdersController {
                 orderId
         );
 
+        // Thông báo cho người bán khi người mua hủy
+        int sellerId = ((Number) order.get("seller_id")).intValue();
+
+        notificationService.createNotification(
+                sellerId,
+                "Người mua đã hủy đơn hàng",
+                "Người mua đã hủy đơn hàng #" + orderId,
+                "ORDER:" + orderId
+        );
+
         return Map.of(
                 "success", true,
                 "message", "Hủy đơn hàng thành công",
                 "orderId", orderId,
+                "oldStatus", currentStatus,
                 "orderStatus", "CANCELLED"
         );
     }
-
 }

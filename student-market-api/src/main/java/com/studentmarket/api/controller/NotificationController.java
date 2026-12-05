@@ -40,6 +40,28 @@ public class NotificationController {
         );
     }
 
+    // Tạo thông báo mới
+    @PostMapping
+    public ResponseEntity<Map<String, Object>> createNotification(
+            @RequestBody Map<String, Object> body) {
+
+        int userId = Integer.parseInt(
+                String.valueOf(body.get("userId"))
+        );
+
+        String title = String.valueOf(body.get("title"));
+        String content = String.valueOf(body.get("content"));
+        String type = String.valueOf(body.get("type"));
+
+        int inserted = notificationService.createNotification(
+                userId, title, content, type
+        );
+
+        return ResponseEntity.ok(
+                Map.of("success", inserted > 0)
+        );
+    }
+
     // Đánh dấu một thông báo đã đọc
     @PutMapping("/{userId}/{notificationId}/read")
     public ResponseEntity<Map<String, Object>> markAsRead(

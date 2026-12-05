@@ -88,21 +88,12 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
         );
 
 
-// Hiển thị ảnh sản phẩm
+        // Hiển thị ảnh sản phẩm
         String imageUrl = product.imageUrl;
 
         if (imageUrl != null && !imageUrl.trim().isEmpty()) {
 
-            String fullImageUrl;
-
-            if (imageUrl.startsWith("http://")
-                    || imageUrl.startsWith("https://")) {
-                fullImageUrl = imageUrl;
-            } else {
-                fullImageUrl =
-                        "https://poison-almost-abc-apps.trycloudflare.com"
-                                + (imageUrl.startsWith("/") ? imageUrl : "/" + imageUrl);
-            }
+            String fullImageUrl = buildImageUrl(imageUrl);
 
             Glide.with(context)
                     .load(fullImageUrl)
@@ -116,7 +107,6 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
                     .load(android.R.drawable.ic_menu_gallery)
                     .into(holder.imgProduct);
         }
-
 
         // Hiển thị trạng thái trái tim
         updateFavoriteIcon(holder, product.id);
@@ -137,6 +127,33 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
             intent.putExtra("product_id", product.id);
             context.startActivity(intent);
         });
+    }
+
+    private String buildImageUrl(String originalUrl) {
+        if (originalUrl == null || originalUrl.trim().isEmpty()) {
+            return null;
+        }
+        String trimmedUrl = originalUrl.trim();
+        String baseUrl = RetrofitClient.getBaseUrl();
+        if (trimmedUrl.startsWith("http://") || trimmedUrl.startsWith("https://")) {
+            android.net.Uri imageUri = android.net.Uri.parse(trimmedUrl);
+            String host = imageUri.getHost();
+            if ("localhost".equalsIgnoreCase(host)
+                    || "127.0.0.1".equalsIgnoreCase(host)
+                    || "10.0.2.2".equalsIgnoreCase(host)
+                    || (host != null && host.endsWith(".trycloudflare.com"))) {
+                String path = imageUri.getEncodedPath();
+                String resolvedPath = path == null ? "" : (path.startsWith("/") ? path.substring(1) : path);
+                String resultUrl = baseUrl + resolvedPath;
+                if (imageUri.getEncodedQuery() != null) {
+                    resultUrl += "?" + imageUri.getEncodedQuery();
+                }
+                return resultUrl;
+            }
+            return trimmedUrl;
+        }
+        String cleanPath = trimmedUrl.startsWith("/") ? trimmedUrl.substring(1) : trimmedUrl;
+        return baseUrl + cleanPath;
     }
 
     private void loadFavorites(Context context) {

@@ -55,7 +55,16 @@ public class CategoriesActivity extends AppCompatActivity {
         TextView btnBack = findViewById(R.id.btnBack);
 
         btnBack.setOnClickListener(v -> finish());
+        // Mở đăng bán
+        TextView navSell = findViewById(R.id.navSell);
 
+        navSell.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    CategoriesActivity.this,
+                    SellProductActivity.class
+            );
+            startActivity(intent);
+        });
         TextView navHome = findViewById(R.id.navHome);
         TextView navCategories = findViewById(R.id.navCategories);
         TextView navFavorites = findViewById(R.id.navFavorites);
@@ -319,7 +328,6 @@ public class CategoriesActivity extends AppCompatActivity {
     }
 
     private boolean matchesCondition(Product product) {
-
         if (conditionIndex == 0) {
             return true;
         }
@@ -332,28 +340,29 @@ public class CategoriesActivity extends AppCompatActivity {
                 .toLowerCase(Locale.ROOT)
                 .trim();
 
+        // Mới 100%
         if (conditionIndex == 1) {
-            return condition.equals("new")
-                    || condition.equals("moi")
-                    || condition.equals("mới")
-                    || condition.equals("100%");
+            return condition.equals("mới 100%")
+                    || condition.equals("moi 100%")
+                    || condition.equals("new");
         }
 
+        // Đã qua sử dụng 90-99% - Như mới
         if (conditionIndex == 2) {
-            return condition.contains("90")
-                    || condition.contains("like_new")
-                    || condition.contains("like new")
-                    || condition.contains("nhu moi")
-                    || condition.contains("như mới");
+            return condition.equals("đã dùng 90-99%")
+                    || condition.equals("con moi")
+                    || condition.equals("còn mới")
+                    || condition.equals("like new")
+                    || condition.equals("like_new");
         }
 
+        // Đã qua sử dụng dưới 90% - Còn tốt
         if (conditionIndex == 3) {
-            return condition.contains("<90")
-                    || condition.contains("used")
-                    || condition.contains("da qua su dung")
-                    || condition.contains("đã qua sử dụng")
-                    || condition.contains("cu")
-                    || condition.contains("cũ");
+            return condition.equals("dưới 90%")
+                    || condition.equals("da qua su dung - tot")
+                    || condition.equals("đã qua sử dụng - tốt")
+                    || condition.equals("da qua su dung")
+                    || condition.equals("đã qua sử dụng");
         }
 
         return true;

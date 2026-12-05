@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -5,7 +6,14 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="@color/sm_background">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:paddingHorizontal="16dp">
+
+    <!-- Thanh tiêu đề -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp">
+
         <TextView
             android:id="@+id/btnBack"
             android:layout_width="0dp"
@@ -17,29 +25,71 @@
             android:textSize="20sp"
             android:clickable="true"
             android:focusable="true"/>
-        <TextView android:id="@+id/btnResetFilter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Đặt lại" android:textColor="@color/sm_primary"/>
+
+        <TextView
+            android:id="@+id/btnResetFilter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Đặt lại"
+            android:textColor="@color/sm_primary"
+            android:textSize="14sp"
+            android:clickable="true"
+            android:focusable="true"/>
     </LinearLayout>
-    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp">
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tùy chỉnh tiêu chí tìm kiếm" android:textColor="@color/sm_subtext"/>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:padding="14dp" android:background="@drawable/bg_sm_card" android:orientation="vertical">
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="▣ Danh mục sản phẩm" android:textColor="@color/sm_text" android:textStyle="bold" android:textSize="17sp"/>
-                <TextView android:id="@+id/chipCategories" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Tất cả 📖 Sách ▱ Laptop\n\nĐiện thoại Đồ dùng học tập\n\nĐồ điện tử Khác" android:textColor="@color/sm_primary" android:lineSpacingExtra="8dp"/>
-            </LinearLayout>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:padding="14dp" android:background="@drawable/bg_sm_card" android:orientation="vertical">
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="₫ Khoảng giá 0đ - 100.000.000đ" android:textColor="@color/sm_text" android:textStyle="bold"/>
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Dưới 100k 100k - 500k\n\n500k - 2Tr Trên 2Tr" android:textColor="@color/sm_primary"/>
+
+    <!-- Nội dung bộ lọc -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tùy chỉnh tiêu chí tìm kiếm"
+                android:textColor="@color/sm_subtext"
+                android:textSize="14sp"/>
+
+            <!-- Khoảng giá -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:padding="16dp"
+                android:background="@drawable/bg_sm_card"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="₫  Khoảng giá"
+                    android:textColor="@color/sm_text"
+                    android:textStyle="bold"
+                    android:textSize="17sp"/>
+
+                <!-- Thanh kéo giá -->
                 <com.google.android.material.slider.RangeSlider
                     android:id="@+id/rangePrice"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="16dp"
                     android:valueFrom="0.0"
-                    android:valueTo="100000000.0" />
+                    android:valueTo="100000000.0"/>
+
+                <!-- Nhập giá -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="12dp">
 
                     <EditText
                         android:id="@+id/edtMinPrice"
@@ -48,15 +98,19 @@
                         android:layout_weight="1"
                         android:hint="Tối thiểu"
                         android:inputType="number"
+                        android:singleLine="true"
+                        android:textSize="14sp"
+                        android:textColor="@color/sm_text"
                         android:background="@drawable/bg_sm_search"
-                        android:padding="8dp"/>
+                        android:paddingHorizontal="10dp"/>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="48dp"
                         android:gravity="center"
                         android:text="đ"
-                        android:paddingHorizontal="6dp"/>
+                        android:textColor="@color/sm_subtext"
+                        android:paddingHorizontal="8dp"/>
 
                     <EditText
                         android:id="@+id/edtMaxPrice"
@@ -66,35 +120,118 @@
                         android:layout_marginStart="8dp"
                         android:hint="Tối đa"
                         android:inputType="number"
+                        android:singleLine="true"
+                        android:textSize="14sp"
+                        android:textColor="@color/sm_text"
                         android:background="@drawable/bg_sm_search"
-                        android:padding="8dp"/>
+                        android:paddingHorizontal="10dp"/>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="48dp"
                         android:gravity="center"
                         android:text="đ"
-                        android:paddingHorizontal="6dp"/>
+                        android:textColor="@color/sm_subtext"
+                        android:paddingHorizontal="8dp"/>
                 </LinearLayout>
             </LinearLayout>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:padding="14dp" android:background="@drawable/bg_sm_card" android:orientation="vertical">
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="◉ Tình trạng hàng hóa" android:textColor="@color/sm_text" android:textStyle="bold" android:textSize="17sp"/>
-                <RadioGroup android:id="@+id/rgCondition" android:layout_width="match_parent" android:layout_height="wrap_content">
-                    <RadioButton android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tất cả" android:checked="true"/>
-                    <RadioButton android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Mới (100% chưa qua sử dụng)"/>
-                    <RadioButton android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Đã qua sử dụng (90-99%) – Như mới"/>
-                    <RadioButton android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Đã qua sử dụng ( &lt; 90%) – Còn tốt"/>
+
+            <!-- Tình trạng hàng hóa -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:padding="16dp"
+                android:background="@drawable/bg_sm_card"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="◉  Tình trạng hàng hóa"
+                    android:textColor="@color/sm_text"
+                    android:textStyle="bold"
+                    android:textSize="17sp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Chọn một tình trạng sản phẩm"
+                    android:textColor="@color/sm_subtext"
+                    android:textSize="13sp"/>
+
+                <RadioGroup
+                    android:id="@+id/rgCondition"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical">
+
+                    <RadioButton
+                        android:id="@+id/rbAll"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:text="Tất cả"
+                        android:textColor="@color/sm_text"
+                        android:checked="true"/>
+
+                    <RadioButton
+                        android:id="@+id/rbNew"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:text="Mới (100% chưa qua sử dụng)"
+                        android:textColor="@color/sm_text"/>
+
+                    <RadioButton
+                        android:id="@+id/rbLikeNew"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:text="Đã qua sử dụng (90-99%) – Như mới"
+                        android:textColor="@color/sm_text"/>
+
+                    <RadioButton
+                        android:id="@+id/rbUsed"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:text="Đã qua sử dụng (dưới 90%) – Còn tốt"
+                        android:textColor="@color/sm_text"/>
+
                 </RadioGroup>
             </LinearLayout>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:padding="14dp" android:background="@drawable/bg_sm_card" android:orientation="vertical">
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="🎓 Khu vực / Trường Đại học" android:textColor="@color/sm_text" android:textStyle="bold" android:textSize="17sp"/>
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="ĐHQG TP.HCM ĐH Bách Khoa\n\nĐH KHTN ĐH Sư Phạm\n\nĐH Ngoại Thương KTX khu B KTX khu A" android:textColor="@color/sm_primary"/>
-                <CheckBox android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ưu tiên bài đăng từ sinh viên cùng khuôn viên trường"/>
-            </LinearLayout>
+
         </LinearLayout>
     </ScrollView>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="64dp" android:padding="8dp" android:orientation="horizontal" android:background="@color/sm_card">
-        <Button android:id="@+id/btnResetBottom" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="Đặt lại"/>
-        <Button android:id="@+id/btnApplyFilter" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="2" android:layout_marginStart="8dp" android:text="Áp dụng (6 kết quả)"/>
+
+    <!-- Thanh nút cố định phía dưới -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:padding="8dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@color/sm_card"
+        android:elevation="8dp">
+
+        <Button
+            android:id="@+id/btnResetBottom"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="Đặt lại"/>
+
+        <Button
+            android:id="@+id/btnApplyFilter"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="2"
+            android:layout_marginStart="8dp"
+            android:text="Áp dụng bộ lọc"/>
+
     </LinearLayout>
+
 </LinearLayout>

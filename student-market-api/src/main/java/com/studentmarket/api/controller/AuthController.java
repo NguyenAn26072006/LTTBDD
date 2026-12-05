@@ -116,7 +116,8 @@ public class AuthController {
         String account = request.email.trim();
 
         List<Map<String, Object>> users = jdbcTemplate.queryForList(
-                "SELECT id, full_name, email, phone, password_hash, firebase_uid " +
+                "SELECT id, full_name, email, phone, password_hash, " +
+                        "firebase_uid, role, account_status " +
                         "FROM users WHERE LOWER(email) = LOWER(?) OR phone = ?",
                 account,
                 account
@@ -139,6 +140,34 @@ public class AuthController {
             result.put("message", "Mật khẩu không chính xác.");
 
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(result);
+        }
+
+        // Kiểm tra trạng thái tài khoản
+        String accountStatus = user.get("account_status") == null
+                ? "ACTIVE"
+                : user.get("account_status").toString();
+
+        if ("LOCKED".equalsIgnoreCase(accountStatus)) {
+            result.put("success", false);
+            result.put("message",
+                    "Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên.");
+
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(result);
+        }
+
+        if ("PENDING".equalsIgnoreCase(accountStatus)) {
+            result.put("success", false);
+            result.put("message",
+                    "Tài khoản đang chờ duyệt. Vui lòng thử lại sau.");
+
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(result);
+        }
+
+        if (!"ACTIVE".equalsIgnoreCase(accountStatus)) {
+            result.put("success", false);
+            result.put("message", "Trạng thái tài khoản không hợp lệ.");
+
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(result);
         }
 
         try {
@@ -165,6 +194,7 @@ public class AuthController {
             result.put("userId", user.get("id"));
             result.put("fullName", user.get("full_name"));
             result.put("email", user.get("email"));
+            result.put("role", user.get("role"));
             result.put("firebaseToken", firebaseToken);
 
             return ResponseEntity.ok(result);
@@ -500,4 +530,5 @@ public class AuthController {
         public String otp;
         public String newPassword;
     }
+
 }

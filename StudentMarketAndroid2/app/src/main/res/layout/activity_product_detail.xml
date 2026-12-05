@@ -3,6 +3,9 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:fitsSystemWindows="true">
+    android:layout_height="match_parent"
+    android:orientation="vertical"
     android:background="@color/sm_background">
 
     <ScrollView
@@ -18,6 +21,7 @@
 
             <!-- Tiêu đề -->
             <TextView
+                android:id="@+id/tvDetailBack"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:gravity="center_vertical"
@@ -25,7 +29,10 @@
                 android:text="← Chi tiết sản phẩm"
                 android:textColor="@color/sm_text"
                 android:textSize="18sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackground" />
 
             <!-- Ảnh sản phẩm -->
             <FrameLayout

@@ -100,7 +100,7 @@
                 <RadioButton
                     android:id="@+id/rbUsedGood"
                     style="@style/SMRadio"
-                    android:text="Đã dùng 90-99%"/>
+                    android:text="90-99%"/>
 
                 <RadioButton
                     android:id="@+id/rbUsed"

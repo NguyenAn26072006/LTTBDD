@@ -4,6 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:fitsSystemWindows="true"
     android:background="#F7F8FC">
 
     <!-- KHU VỰC NỘI DUNG CÓ THỂ CUỘN -->
@@ -95,20 +96,22 @@
                     android:contentDescription="Tin nhắn" />
             </LinearLayout>
 
-            <!-- LỜI CHÀO -->
+            <!-- LỜI CHÀO NGƯỜI DÙNG -->
             <TextView
+                android:id="@+id/tvHomeGreeting"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:text="Xin chào, Minh Tuấn 👋"
+                android:text="Xin chào 👋"
                 android:textColor="#202033"
                 android:textSize="19sp"
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/tvHomeUniversity"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="🎓 ĐH Bách Khoa TP.HCM"
+                android:text="🎓 Chưa cập nhật trường"
                 android:textColor="#777777"
                 android:textSize="13sp" />
 

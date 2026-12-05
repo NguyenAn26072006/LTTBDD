@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardBackgroundColor="@color/admin_white"
+    app:cardCornerRadius="14dp"
+    app:cardElevation="2dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Mã đơn và trạng thái -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvOrderCode"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Đơn hàng #DH0001"
+                android:textColor="@color/admin_text"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvOrderStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@color/admin_blue_light"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="5dp"
+                android:text="Chờ xác nhận"
+                android:textColor="@color/admin_blue"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/admin_border"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Khách hàng -->
+        <TextView
+            android:id="@+id/tvOrderBuyer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Khách hàng: Nguyễn Văn A"
+            android:textColor="@color/admin_text"
+            android:textSize="13sp"
+            android:layout_marginBottom="7dp" />
+
+        <!-- Ngày đặt -->
+        <TextView
+            android:id="@+id/tvOrderDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ngày đặt: 03/12/2026"
+            android:textColor="@color/admin_muted"
+            android:textSize="12sp"
+            android:layout_marginBottom="7dp" />
+
+        <!-- Sản phẩm -->
+        <TextView
+            android:id="@+id/tvOrderProduct"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Sản phẩm: Balo sinh viên"
+            android:textColor="@color/admin_text"
+            android:textSize="13sp"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Tổng tiền và nút chi tiết -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tổng thanh toán"
+                    android:textColor="@color/admin_muted"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/tvOrderTotal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="200.000 đ"
+                    android:textColor="@color/admin_blue"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="3dp" />
+
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnViewOrderDetail"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Xem chi tiết"
+                android:textAllCaps="false"
+                android:textSize="12sp"
+                android:textColor="@color/admin_white"
+                android:backgroundTint="@color/admin_blue" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

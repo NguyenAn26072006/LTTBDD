@@ -57,7 +57,7 @@
         android:id="@+id/rvMyListings"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_weight="40"
         android:padding="12dp"
         android:clipToPadding="false"
         android:scrollbars="vertical"/>
@@ -65,8 +65,9 @@
     <Button
         android:id="@+id/btnAddListing"
         style="@style/SMFloatingButton"
-        android:text="+ Đăng bán"/>
+        android:layout_height="50dp"
+        android:text="+ Đăng bán" />
 
-    <include layout="@layout/include_bottom_nav"/>
+
 
 </LinearLayout>

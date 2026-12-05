@@ -1,6 +1,7 @@
 
 package com.example.studentmarketandroid;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
@@ -45,6 +46,7 @@ public class NotificationsActivity extends AppCompatActivity {
         loadNotifications();
     }
 
+    // Tải danh sách thông báo
     private void loadNotifications() {
 
         ApiService apiService = RetrofitClient.getApiService();
@@ -83,6 +85,7 @@ public class NotificationsActivity extends AppCompatActivity {
         );
     }
 
+    // Hiển thị danh sách thông báo
     private void showNotifications(List<Map<String, Object>> notifications) {
 
         layoutNotifications.removeAllViews();
@@ -110,13 +113,22 @@ public class NotificationsActivity extends AppCompatActivity {
 
             String titleText = String.valueOf(notification.get("title"));
             String contentText = String.valueOf(notification.get("content"));
+            String type = String.valueOf(notification.get("type"));
 
             title.setText(titleText);
             body.setText(contentText);
 
-            // Đọc trạng thái thông báo
-            Object readValue = notification.get("is_read");
+            // Phân biệt thông báo tin nhắn và đơn hàng
+            if (type.startsWith("MESSAGE:")) {
+                icon.setText("✉");
+            } else if (type.startsWith("ORDER:")) {
+                icon.setText("▣");
+            } else {
+                icon.setText("●");
+            }
 
+            // Kiểm tra trạng thái đã đọc
+            Object readValue = notification.get("is_read");
             boolean isRead = false;
 
             if (readValue != null) {
@@ -126,8 +138,6 @@ public class NotificationsActivity extends AppCompatActivity {
                     isRead = false;
                 }
             }
-
-            icon.setText("▣");
 
             if (!isRead) {
                 title.setText(titleText + " • Mới");
@@ -144,15 +154,68 @@ public class NotificationsActivity extends AppCompatActivity {
                 continue;
             }
 
+            // Xử lý khi nhấn thông báo
             item.setOnClickListener(v -> {
+
+                // Đánh dấu đã đọc
                 markAsRead(notificationId);
+
                 title.setText(titleText);
+
+                // Thông báo tin nhắn
+                if (type.startsWith("MESSAGE:")) {
+
+                    String conversationId =
+                            type.substring("MESSAGE:".length()).trim();
+
+                    if (conversationId.isEmpty()) {
+                        Toast.makeText(this,
+                                "Không tìm thấy cuộc trò chuyện",
+                                Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    Intent intent = new Intent(
+                            NotificationsActivity.this,
+                            ChatActivity.class
+                    );
+
+                    intent.putExtra("conversationId", conversationId);
+                    intent.putExtra("sellerName", "Cuộc trò chuyện");
+
+                    startActivity(intent);
+                }
+
+                // Thông báo đơn hàng
+                else if (type.startsWith("ORDER:")) {
+
+                    String orderIdText =
+                            type.substring("ORDER:".length()).trim();
+
+                    try {
+                        int orderId = Integer.parseInt(orderIdText);
+
+                        Intent intent = new Intent(
+                                NotificationsActivity.this,
+                                OrderDetailActivity.class
+                        );
+
+                        intent.putExtra("orderId", orderId);
+                        startActivity(intent);
+
+                    } catch (NumberFormatException e) {
+                        Toast.makeText(this,
+                                "Mã đơn hàng không hợp lệ",
+                                Toast.LENGTH_SHORT).show();
+                    }
+                }
             });
 
             layoutNotifications.addView(item);
         }
     }
 
+    // Đánh dấu thông báo đã đọc
     private void markAsRead(int notificationId) {
 
         ApiService apiService = RetrofitClient.getApiService();
@@ -166,11 +229,8 @@ public class NotificationsActivity extends AppCompatActivity {
                             Response<Map<String, Object>> response) {
 
                         if (response.isSuccessful()) {
-                            Toast.makeText(
-                                    NotificationsActivity.this,
-                                    "Đã đọc thông báo",
-                                    Toast.LENGTH_SHORT
-                            ).show();
+                            android.util.Log.d("NOTIFICATION",
+                                    "Đã đánh dấu thông báo đã đọc");
                         } else {
                             Toast.makeText(
                                     NotificationsActivity.this,

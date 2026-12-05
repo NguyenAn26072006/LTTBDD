@@ -27,5 +27,14 @@
                 android:layout_marginTop="8dp"/>
         </LinearLayout>
         <Button android:id="@+id/btnTrackOrder" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="26dp" android:text="Theo dõi đơn hàng" android:textColor="#FFFFFF" android:backgroundTint="@color/sm_primary"/>
+        <Button
+            android:id="@+id/btnCancelOrder"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="20dp"
+            android:text="Hủy đơn hàng"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#D32F2F"/>
     </LinearLayout>
 </ScrollView>

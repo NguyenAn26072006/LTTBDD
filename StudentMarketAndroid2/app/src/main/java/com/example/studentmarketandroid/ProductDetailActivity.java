@@ -54,6 +54,9 @@ public class ProductDetailActivity extends AppCompatActivity {
         tvSellerName = findViewById(R.id.tvSellerName);
         tvSellerInfo = findViewById(R.id.tvSellerInfo);
 
+        TextView tvDetailBack = findViewById(R.id.tvDetailBack);
+        tvDetailBack.setOnClickListener(v -> finish());
+
         int productId = getIntent().getIntExtra("product_id", -1);
         currentProductId = productId;
 
@@ -210,16 +213,7 @@ public class ProductDetailActivity extends AppCompatActivity {
 
                     if (imageUrl != null && !imageUrl.trim().isEmpty()) {
 
-                        String fullImageUrl;
-
-                        if (imageUrl.startsWith("http://")
-                                || imageUrl.startsWith("https://")) {
-                            fullImageUrl = imageUrl;
-                        } else {
-                            fullImageUrl =
-                                    "https://poison-almost-abc-apps.trycloudflare.com"
-                                            + (imageUrl.startsWith("/") ? imageUrl : "/" + imageUrl);
-                        }
+                        String fullImageUrl = buildImageUrl(imageUrl);
 
                         Glide.with(ProductDetailActivity.this)
                                 .load(fullImageUrl)
@@ -319,5 +313,32 @@ public class ProductDetailActivity extends AppCompatActivity {
                 );
             }
         });
+    }
+
+    private String buildImageUrl(String originalUrl) {
+        if (originalUrl == null || originalUrl.trim().isEmpty()) {
+            return null;
+        }
+        String trimmedUrl = originalUrl.trim();
+        String baseUrl = RetrofitClient.getBaseUrl();
+        if (trimmedUrl.startsWith("http://") || trimmedUrl.startsWith("https://")) {
+            android.net.Uri imageUri = android.net.Uri.parse(trimmedUrl);
+            String host = imageUri.getHost();
+            if ("localhost".equalsIgnoreCase(host)
+                    || "127.0.0.1".equalsIgnoreCase(host)
+                    || "10.0.2.2".equalsIgnoreCase(host)
+                    || (host != null && host.endsWith(".trycloudflare.com"))) {
+                String path = imageUri.getEncodedPath();
+                String resolvedPath = path == null ? "" : (path.startsWith("/") ? path.substring(1) : path);
+                String resultUrl = baseUrl + resolvedPath;
+                if (imageUri.getEncodedQuery() != null) {
+                    resultUrl += "?" + imageUri.getEncodedQuery();
+                }
+                return resultUrl;
+            }
+            return trimmedUrl;
+        }
+        String cleanPath = trimmedUrl.startsWith("/") ? trimmedUrl.substring(1) : trimmedUrl;
+        return baseUrl + cleanPath;
     }
 }

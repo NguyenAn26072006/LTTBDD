@@ -7,8 +7,12 @@ import retrofit2.converter.gson.GsonConverterFactory;
 public class RetrofitClient {
 
     private static final String BASE_URL =
-            "https://poison-almost-abc-apps.trycloudflare.com     ";
+            "https://appointments-reflections-owner-raising.trycloudflare.com/";
     private static Retrofit retrofit;
+
+    public static String getBaseUrl() {
+        return BASE_URL;
+    }
 
     public static ApiService getApiService() {
 

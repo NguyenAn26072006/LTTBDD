@@ -18,6 +18,7 @@ import adapter.ProductAdapter;
 import com.example.studentmarketandroid.api.ApiService;
 import com.example.studentmarketandroid.api.RetrofitClient;
 import com.example.studentmarketandroid.model.Product;
+import com.example.studentmarketandroid.model.Profile;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,6 +39,10 @@ public class MainActivity extends AppCompatActivity {
     private List<Product> productList;
     private List<Product> featuredList;
 
+    // Thông tin người dùng trên trang chủ
+    private TextView tvHomeGreeting;
+    private TextView tvHomeUniversity;
+
     // Số thông báo chưa đọc
     private TextView tvNotificationBadge;
 
@@ -48,6 +53,10 @@ public class MainActivity extends AppCompatActivity {
 
         EditText edtSearch = findViewById(R.id.edtSearch);
         TextView btnHomeChat = findViewById(R.id.btnHomeChat);
+
+        // Thông tin người dùng
+        tvHomeGreeting = findViewById(R.id.tvHomeGreeting);
+        tvHomeUniversity = findViewById(R.id.tvHomeUniversity);
 
         // Hiển thị số thông báo chưa đọc
         tvNotificationBadge = findViewById(R.id.tvNotificationBadge);
@@ -168,14 +177,88 @@ public class MainActivity extends AppCompatActivity {
         loadProducts();
     }
 
-    // Tự cập nhật số thông báo khi quay lại Home
+    // Tự cập nhật dữ liệu khi quay lại Home
     @Override
     protected void onResume() {
         super.onResume();
 
+        loadUserProfile();
+
         if (tvNotificationBadge != null) {
             loadUnreadNotificationCount();
         }
+    }
+
+    // Lấy thông tin người dùng từ API
+    private void loadUserProfile() {
+
+        int userId = getSharedPreferences(
+                "StudentMarket",
+                MODE_PRIVATE
+        ).getInt("userId", -1);
+
+        if (userId == -1) {
+            tvHomeGreeting.setText("Xin chào 👋");
+            tvHomeUniversity.setText("🎓 Chưa cập nhật trường");
+            return;
+        }
+
+        ApiService apiService = RetrofitClient.getApiService();
+
+        apiService.getProfile(userId).enqueue(
+                new Callback<Profile>() {
+
+                    @Override
+                    public void onResponse(
+                            Call<Profile> call,
+                            Response<Profile> response) {
+
+                        if (response.isSuccessful()
+                                && response.body() != null) {
+
+                            Profile profile = response.body();
+
+                            String name = profile.fullName;
+                            String university = profile.university;
+
+                            // Hiển thị tên người dùng
+                            if (name != null && !name.trim().isEmpty()) {
+                                tvHomeGreeting.setText(
+                                        "Xin chào, " + name + " 👋"
+                                );
+                            } else {
+                                tvHomeGreeting.setText("Xin chào 👋");
+                            }
+
+                            // Hiển thị trường học
+                            if (university != null
+                                    && !university.trim().isEmpty()) {
+
+                                tvHomeUniversity.setText(
+                                        "🎓 " + university
+                                );
+
+                            } else {
+                                tvHomeUniversity.setText(
+                                        "🎓 Chưa cập nhật trường"
+                                );
+                            }
+
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(
+                            Call<Profile> call,
+                            Throwable t) {
+
+                        tvHomeGreeting.setText("Xin chào 👋");
+                        tvHomeUniversity.setText(
+                                "🎓 Chưa cập nhật trường"
+                        );
+                    }
+                }
+        );
     }
 
     // Lấy số lượng thông báo chưa đọc từ API

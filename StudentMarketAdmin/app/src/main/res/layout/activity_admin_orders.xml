@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/admin_bg"
+    android:padding="16dp">
+
+    <!-- Tiêu đề -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="STUDENT MARKET"
+        android:textColor="@color/admin_blue"
+        android:textStyle="bold"
+        android:textSize="13sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Quản lý đơn hàng"
+        android:textColor="@color/admin_text"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginTop="8dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Theo dõi và quản lý các đơn hàng trong hệ thống"
+        android:textColor="@color/admin_muted"
+        android:textSize="13sp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Tìm kiếm -->
+    <EditText
+        android:id="@+id/edtSearchOrder"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="Tìm mã đơn hàng hoặc tên khách hàng..."
+        android:singleLine="true"
+        android:inputType="text"
+        android:paddingHorizontal="14dp"
+        android:textSize="14sp"
+        android:background="@drawable/admin_card"
+        android:drawableStart="@android:drawable/ic_menu_search"
+        android:drawablePadding="10dp" />
+
+    <!-- Tiêu đề bộ lọc -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Trạng thái đơn hàng"
+        android:textColor="@color/admin_text"
+        android:textStyle="bold"
+        android:textSize="14sp"
+        android:layout_marginTop="18dp"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Bộ lọc trạng thái -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none">
+
+        <RadioGroup
+            android:id="@+id/rgOrderFilter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbOrderAll"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:checked="true"
+                android:text="Tất cả"
+                android:textSize="12sp"
+                android:buttonTint="@color/admin_blue"
+                android:paddingHorizontal="8dp" />
+
+            <RadioButton
+                android:id="@+id/rbOrderPending"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Chờ xác nhận"
+                android:textSize="12sp"
+                android:buttonTint="@color/admin_blue"
+                android:paddingHorizontal="8dp" />
+
+            <RadioButton
+                android:id="@+id/rbOrderShipping"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Đang giao"
+                android:textSize="12sp"
+                android:buttonTint="@color/admin_blue"
+                android:paddingHorizontal="8dp" />
+
+            <RadioButton
+                android:id="@+id/rbOrderCompleted"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Hoàn thành"
+                android:textSize="12sp"
+                android:buttonTint="@color/admin_blue"
+                android:paddingHorizontal="8dp" />
+
+            <RadioButton
+                android:id="@+id/rbOrderCancelled"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Đã hủy"
+                android:textSize="12sp"
+                android:buttonTint="@color/admin_blue"
+                android:paddingHorizontal="8dp" />
+
+        </RadioGroup>
+    </HorizontalScrollView>
+
+    <!-- Tổng số đơn và sắp xếp -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="10dp">
+
+        <TextView
+            android:id="@+id/tvAdminOrderSummary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Danh sách đơn hàng"
+            android:textColor="@color/admin_text"
+            android:textStyle="bold"
+            android:textSize="15sp" />
+
+        <Spinner
+            android:id="@+id/spOrderSort"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
+            android:entries="@array/admin_order_sort_options" />
+
+    </LinearLayout>
+
+    <!-- Danh sách đơn hàng -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvAdminOrders"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="12dp" />
+
+</LinearLayout>

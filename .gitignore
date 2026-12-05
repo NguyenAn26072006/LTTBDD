@@ -1,2 +1,19 @@
 
 **/firebase-service-account.json
+
+# Android Studio and Gradle
+.idea/
+**/.idea/
+.gradle/
+**/.gradle/
+build/
+**/build/
+local.properties
+**/local.properties
+
+# Spring Boot generated files
+**/target/
+
+# Private configuration and secrets
+**/secrets/
+**/firebase-service-account.json

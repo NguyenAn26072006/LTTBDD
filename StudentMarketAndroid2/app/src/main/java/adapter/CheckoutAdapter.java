@@ -10,6 +10,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.net.Uri;
+import com.example.studentmarketandroid.api.RetrofitClient;
 import com.bumptech.glide.Glide;
 import com.example.studentmarketandroid.R;
 import com.example.studentmarketandroid.model.Product;
@@ -35,6 +37,35 @@ public class CheckoutAdapter extends RecyclerView.Adapter<CheckoutAdapter.ViewHo
         return new ViewHolder(view);
     }
 
+    private String buildImageUrl(String imageUrl) {
+        if (imageUrl == null || imageUrl.trim().isEmpty()) {
+            return null;
+        }
+        imageUrl = imageUrl.trim();
+        String baseUrl = RetrofitClient.getBaseUrl();
+        if (imageUrl.startsWith("http://") || imageUrl.startsWith("https://")) {
+            Uri imageUri = Uri.parse(imageUrl);
+            String host = imageUri.getHost();
+            if ("localhost".equalsIgnoreCase(host)
+                    || "127.0.0.1".equalsIgnoreCase(host)
+                    || "10.0.2.2".equalsIgnoreCase(host)
+                    || (host != null && host.endsWith(".trycloudflare.com"))) {
+                String path = imageUri.getEncodedPath();
+                String result = baseUrl
+                        + (path == null ? "" : (path.startsWith("/") ? path.substring(1) : path));
+                if (imageUri.getEncodedQuery() != null) {
+                    result += "?" + imageUri.getEncodedQuery();
+                }
+                return result;
+            }
+            return imageUrl;
+        }
+        if (imageUrl.startsWith("/")) {
+            imageUrl = imageUrl.substring(1);
+        }
+        return baseUrl + imageUrl;
+    }
+
     @Override
     public void onBindViewHolder(
             @NonNull ViewHolder holder, int position) {
@@ -51,7 +82,7 @@ public class CheckoutAdapter extends RecyclerView.Adapter<CheckoutAdapter.ViewHo
 
         if (product.imageUrl != null && !product.imageUrl.isEmpty()) {
 
-            String imageUrl = "http://10.0.2.2:8080" + product.imageUrl;
+            String imageUrl = buildImageUrl(product.imageUrl);
 
             Glide.with(holder.itemView.getContext())
                     .load(imageUrl)

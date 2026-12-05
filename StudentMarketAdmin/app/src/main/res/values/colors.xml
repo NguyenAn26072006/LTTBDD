@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Màu giao diện Admin -->
+    <color name="admin_bg">#F5F7FB</color>
+    <color name="admin_text">#172033</color>
+    <color name="admin_blue">#2477E8</color>
+    <color name="admin_muted">#8490A3</color>
+
+    <!-- Màu phụ -->
+    <color name="admin_white">#FFFFFF</color>
+    <color name="admin_border">#E5EAF1</color>
+    <color name="admin_card">#FFFFFF</color>
+    <color name="admin_green">#16A36A</color>
+    <color name="admin_red">#E5484D</color>
+    <color name="admin_orange">#F59E0B</color>
+    <color name="admin_blue_light">#EAF2FF</color>
+</resources>

@@ -1,4 +1,4 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp" android:layout_marginStart="5dp" android:background="@drawable/admin_card">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp" android:layout_marginStart="5dp" android:background="@drawable/bg_sm_card">
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Sản phẩm đã bán" android:textColor="@color/admin_muted"/>
     <TextView android:id="@+id/tvProductsSold" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="2.456" android:textColor="@color/admin_text" android:textSize="22sp" android:textStyle="bold"/>
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="↗ 10,6%" android:textColor="@color/admin_green"/>

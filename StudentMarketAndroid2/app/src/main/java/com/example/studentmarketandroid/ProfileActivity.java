@@ -36,7 +36,16 @@ public class ProfileActivity extends AppCompatActivity {
         tvProfilePhone = findViewById(R.id.tvProfilePhone);
         tvProfileUniversity = findViewById(R.id.tvProfileUniversity);
         tvProfileAddress = findViewById(R.id.tvProfileAddress);
+        // Mở đăng bán
+        TextView navSell = findViewById(R.id.navSell);
 
+        navSell.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    ProfileActivity.this,
+                    SellProductActivity.class
+            );
+            startActivity(intent);
+        });
         userId = getSharedPreferences("StudentMarket", MODE_PRIVATE)
                 .getInt("userId", 3);
 

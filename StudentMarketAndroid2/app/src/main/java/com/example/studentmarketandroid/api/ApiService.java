@@ -145,7 +145,31 @@ public interface ApiService {
     Call<Map<String, Object>> createOrder(
             @Body Map<String, Object> request
     );
+    // Người mua xác nhận đã nhận hàng
+    @PUT("api/orders/{orderId}/received")
+    Call<Map<String, Object>> confirmOrderReceived(
+            @Path("orderId") int orderId,
+            @Body Map<String, Object> request
+    );
 
+    // Người bán cập nhật trạng thái đơn hàng
+    @PUT("api/orders/{orderId}/status")
+    Call<Map<String, Object>> updateOrderStatus(
+            @Path("orderId") int orderId,
+            @Body Map<String, Object> request
+    );
+
+
+    // Lấy chi tiết một đơn hàng theo mã đơn
+    @GET("api/orders/{orderId}")
+    Call<Map<String, Object>> getOrderDetail(
+            @Path("orderId") int orderId
+    );
+    @PUT("api/orders/{orderId}/cancel")
+    Call<Map<String, Object>> cancelOrder(
+            @Path("orderId") int orderId,
+            @Body Map<String, Object> body
+    );
     // ================= ĐỊA CHỈ =================
 
     @GET("api/addresses/user/{userId}")
@@ -186,6 +210,9 @@ public interface ApiService {
     Call<List<Map<String, Object>>> getNotifications(
             @Path("userId") int userId
     );
+    @POST("api/notifications")
+    Call<Map<String, Object>> createNotification(
+            @Body Map<String, Object> body);
 
     // Đếm thông báo chưa đọc
     @GET("api/notifications/{userId}/unread-count")
